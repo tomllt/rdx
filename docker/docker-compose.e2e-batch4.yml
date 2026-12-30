@@ -1,0 +1,42 @@
+services:
+  rdx-e2e-tdengine:
+    image: docker.1ms.run/tdengine/tdengine:latest
+    container_name: rdx-e2e-tdengine
+    ports:
+      - "127.0.0.1:26041:6041"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -u root:taosdata -d 'SELECT SERVER_VERSION()' http://127.0.0.1:6041/rest/sql >/dev/null"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  rdx-e2e-cassandra:
+    image: docker.1ms.run/library/cassandra:4.1
+    container_name: rdx-e2e-cassandra
+    environment:
+      MAX_HEAP_SIZE: "384M"
+      HEAP_NEWSIZE: "64M"
+      CASSANDRA_CLUSTER_NAME: "rdx_e2e"
+      CASSANDRA_DC: "dc1"
+      CASSANDRA_ENDPOINT_SNITCH: "GossipingPropertyFileSnitch"
+    ports:
+      - "127.0.0.1:29042:9042"
+    mem_limit: 1024m
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' 127.0.0.1 9042 >/dev/null 2>&1"]
+      interval: 3s
+      timeout: 5s
+      retries: 45
+
+  rdx-e2e-iceberg-rest:
+    image: docker.1ms.run/tabulario/iceberg-rest:1.6.0
+    container_name: rdx-e2e-iceberg-rest
+    environment:
+      CATALOG_WAREHOUSE: "file://${ICEBERG_WAREHOUSE_DIR}"
+      CATALOG_IO__IMPL: "org.apache.iceberg.io.ResolvingFileIO"
+    volumes:
+      - "${ICEBERG_WAREHOUSE_DIR}:${ICEBERG_WAREHOUSE_DIR}"
+    ports:
+      - "127.0.0.1:28181:8181"
+    mem_limit: 256m
