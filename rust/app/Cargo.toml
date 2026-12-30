@@ -1,0 +1,51 @@
+[package]
+name = "run-original-addax"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Pure-Rust Addax CLI front door (rdx) built by rust-anything"
+
+[[bin]]
+name = "run-original-addax"
+path = "src/main.rs"
+
+[dependencies]
+clap = "4"
+rdx-core-types = { path = "../crates/rdx-core-types" }
+rdx-config = { path = "../crates/rdx-config" }
+rdx-element = { path = "../crates/rdx-element" }
+rdx-compress-gen = { path = "../crates/rdx-compress-gen" }
+rdx-runtime = { path = "../crates/rdx-runtime" }
+rdx-storage = { path = "../crates/rdx-storage" }
+rdx-plugins-core = { path = "../crates/rdx-plugins-core" }
+rdx-rdbms = { path = "../crates/rdx-rdbms" }
+rdx-rdbms-drivers = { path = "../crates/rdx-rdbms-drivers" }
+rdx-s3 = { path = "../crates/rdx-s3" }
+rdx-redis = { path = "../crates/rdx-redis" }
+rdx-elasticsearch = { path = "../crates/rdx-elasticsearch" }
+rdx-ftp = { path = "../crates/rdx-ftp" }
+rdx-server = { path = "../crates/rdx-server" }
+rdx-excel = { path = "../crates/rdx-excel" }
+rdx-olap-http = { path = "../crates/rdx-olap-http" }
+rdx-timeseries = { path = "../crates/rdx-timeseries" }
+rdx-dbf = { path = "../crates/rdx-dbf" }
+rdx-kafka = { path = "../crates/rdx-kafka" }
+rdx-mongodb = { path = "../crates/rdx-mongodb" }
+rdx-cassandra = { path = "../crates/rdx-cassandra" }
+rdx-bigquery = { path = "../crates/rdx-bigquery" }
+rdx-rdbms-enterprise = { path = "../crates/rdx-rdbms-enterprise" }
+rdx-iotdb = { path = "../crates/rdx-iotdb" }
+rdx-duckdb = { path = "../crates/rdx-duckdb" }
+rdx-hdfs = { path = "../crates/rdx-hdfs" }
+rdx-hbase = { path = "../crates/rdx-hbase" }
+rdx-kudu = { path = "../crates/rdx-kudu" }
+rdx-deltalake = { path = "../crates/rdx-deltalake" }
+rdx-iceberg = { path = "../crates/rdx-iceberg" }
+rdx-paimon = { path = "../crates/rdx-paimon" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[workspace]

@@ -1,0 +1,4 @@
+bin.name = "run-original-addax"
+args = ["gen", "-r", "a b", "-w", "streamwriter"]
+status.code = 3
+fs.sandbox = true

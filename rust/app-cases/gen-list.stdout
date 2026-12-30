@@ -1,0 +1,9 @@
+Reader Plugins:
+  httpreader
+  jsonfilereader
+  streamreader
+  txtfilereader
+
+Writer Plugins:
+  streamwriter
+  txtfilewriter

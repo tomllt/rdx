@@ -1,0 +1,20 @@
+[package]
+name = "rdx-deltalake"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-config = { path = "../rdx-config" }
+rdx-element = { path = "../rdx-element" }
+rdx-storage = { path = "../rdx-storage" }
+rdx-hdfs = { path = "../rdx-hdfs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+chrono = "0.4"
+
+[dev-dependencies]
+tempfile = "3"
+
+[workspace]

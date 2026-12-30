@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "rdx-server"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust port of Addax HTTP task server over std::net::TcpListener"
+license = "Apache-2.0"
+
+[dependencies]
+chrono = "0.4"
+rdx-config = { path = "../rdx-config" }
+rdx-core-types = { path = "../rdx-core-types" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }

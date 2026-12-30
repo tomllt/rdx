@@ -1,0 +1,34 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "byte": -1, "channel": 1 },
+      "errorLimit": { "record": 0 }
+    },
+    "content": {
+      "reader": {
+        "name": "streamreader",
+        "parameter": {
+          "column": [
+            { "value": "addax", "type": "string" },
+            { "value": "abcdef", "type": "string" },
+            { "value": "0123456789", "type": "string" },
+            { "value": 12.5, "type": "double" },
+            { "value": 3, "type": "long" }
+          ],
+          "sliceRecordCount": 1
+        }
+      },
+      "writer": {
+        "name": "streamwriter",
+        "parameter": { "print": true, "encoding": "UTF-8" }
+      },
+      "transformer": [
+        { "name": "dx_pad", "parameter": { "idx": 0, "flag": "l", "length": 8, "chr": "*" } },
+        { "name": "dx_replace", "parameter": { "idx": 1, "pos": 1, "length": 2, "str": "XY" } },
+        { "name": "dx_substr", "parameter": { "idx": 2, "pos": 2, "length": 4 } },
+        { "name": "dx_map", "parameter": { "idx": 3, "operator": "*", "value": 2 } },
+        { "name": "dx_filter", "parameter": { "idx": 4, "operator": ">", "expr": 5 } }
+      ]
+    }
+  }
+}

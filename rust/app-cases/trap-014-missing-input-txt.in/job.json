@@ -1,0 +1,26 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "channel": 1 },
+      "errorLimit": { "record": 0 }
+    },
+    "content": {
+      "reader": {
+        "name": "txtfilereader",
+        "parameter": {
+          "path": ["./data"],
+          "encoding": "UTF-8",
+          "fieldDelimiter": ",",
+          "column": [
+            { "index": 0, "type": "long" },
+            { "index": 1, "type": "string" }
+          ]
+        }
+      },
+      "writer": {
+        "name": "streamwriter",
+        "parameter": { "print": true, "encoding": "UTF-8" }
+      }
+    }
+  }
+}

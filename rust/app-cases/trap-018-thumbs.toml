@@ -1,0 +1,4 @@
+bin.name = "run-original-addax"
+args = ["👍🏽 thumbs"]
+status.code = 2
+fs.sandbox = true

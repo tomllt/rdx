@@ -1,0 +1,9 @@
+{
+  "job": {
+    "setting": { "speed": { "channel": 1 } },
+    "content": {
+      "reader": { "name": "nonexistentreader", "parameter": {} },
+      "writer": { "name": "streamwriter", "parameter": { "print": true } }
+    }
+  }
+}

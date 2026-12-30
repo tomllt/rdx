@@ -1,0 +1,5 @@
+bin.name = "run-original-addax"
+args = ["-p", "-DrowCount=3 -Dtag=wave0", "job.json"]
+status.code = 0
+fs.sandbox = true
+fs.base = "params-substitution.in"

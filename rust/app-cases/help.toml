@@ -1,0 +1,4 @@
+bin.name = "run-original-addax"
+args = ["-h"]
+status.code = 1
+fs.sandbox = true

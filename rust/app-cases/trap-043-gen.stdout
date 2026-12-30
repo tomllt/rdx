@@ -1,0 +1,4 @@
+Error: Writer plugin İstanbul does not exist or has not been installed yet
+Available writer plugins:
+  streamwriter
+  txtfilewriter

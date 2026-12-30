@@ -1,0 +1,18 @@
+Usage: addax.sh [options] job-url-or-path
+
+Options:
+  -h, --help                  This help text
+  -v, --version               Show version number and quit
+  -j, --jvm <jvm parameters>  Set extra java jvm parameters if necessary.
+  -p, --params <parameter>    Set job parameter, e.g., -p"-DtableName=your-table-name".
+  -l, --logdir <log directory> The directory where logs are written to
+  -d, --debug                 Enable remote debug mode.
+  -L, --loglevel <log level>  Set log level (e.g., debug, info, warn, error, all).
+
+Usage: addax.sh gen [options]
+
+  Generate job template file
+Options:
+  -r specify reader plugin name
+  -w specify writer plugin name
+  -l [r|w] list all reader/writer plugin names

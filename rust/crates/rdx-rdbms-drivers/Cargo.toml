@@ -1,0 +1,20 @@
+[workspace]
+
+[package]
+name = "rdx-rdbms-drivers"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust Addax RDBMS drivers for MySQL, PostgreSQL, and ClickHouse"
+license = "Apache-2.0"
+
+[dependencies]
+chrono = "0.4"
+mysql = { version = "25", default-features = false, features = ["minimal-rust"] }
+postgres = "0.19"
+rdx-config = { path = "../rdx-config" }
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-element = { path = "../rdx-element" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"

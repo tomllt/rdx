@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "rdx-bigquery"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust port of Addax Google BigQuery plugins: bigqueryreader and bigquerywriter."
+license = "Apache-2.0"
+
+[dependencies]
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-config = { path = "../rdx-config" }
+rdx-element = { path = "../rdx-element" }
+rdx-storage = { path = "../rdx-storage" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+chrono = "0.4"

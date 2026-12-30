@@ -1,0 +1,20 @@
+[workspace]
+
+[package]
+name = "rdx-dbf"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust port of Addax dbfreader and dbfwriter plugins."
+license = "Apache-2.0"
+
+[dependencies]
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-config = { path = "../rdx-config" }
+rdx-element = { path = "../rdx-element" }
+rdx-storage = { path = "../rdx-storage" }
+encoding_rs = "0.8"
+chrono = "0.4"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"

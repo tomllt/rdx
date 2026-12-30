@@ -1,0 +1,87 @@
+[..] [        main] INFO  Engine               - 
+  ___      _     _            
+ / _ \    | |   | |           
+/ /_\ \ __| | __| | __ ___  __
+|  _  |/ _` |/ _` |/ _` \ \/ /
+| | | | (_| | (_| | (_| |>  < 
+\_| |_/\__,_|\__,_|\__,_/_/\_\
+:: Addax version ::    (v6.5.2-SNAPSHOT)
+[..] [        main] INFO  Engine               - 
+{
+	"setting":{
+		"speed":{
+			"byte":-1,
+			"channel":1
+		},
+		"errorLimit":{
+			"record":0
+		}
+	},
+	"content":{
+		"reader":{
+			"name":"jsonfilereader",
+			"parameter":{
+				"path":[
+					"./data/*.json"
+				],
+				"singleLine":true,
+				"column":[
+					{
+						"index":"$.id",
+						"type":"long"
+					},
+					{
+						"index":"$.name",
+						"type":"string"
+					},
+					{
+						"index":"$.score.math",
+						"type":"double"
+					},
+					{
+						"type":"string",
+						"value":"const"
+					}
+				]
+			}
+		},
+		"writer":{
+			"name":"streamwriter",
+			"parameter":{
+				"print":true,
+				"encoding":"UTF-8"
+			}
+		}
+	}
+}
+
+[..] [        main] INFO  JobContainer         - The jobContainer begins to process the job.
+[..] [        main] INFO  JobContainer         - The jobContainer begins to validate the plugins ...
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [jsonfilereader] perform prepare work .
+[..] [       job-0] INFO  FileHelper           - Total source files to process: 1
+[..] [       job-0] INFO  JsonReader$Job       - The number of files you will read: [1]
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] perform prepare work .
+[..] [       job-0] INFO  JobContainer         - Job set Channel-Number to 1 channel(s).
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [jsonfilereader] is divided into [1] task(s).
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] is divided into [1] task(s).
+[..] [       job-0] INFO  JobContainer         - The Scheduler launches [1] taskGroup(s).
+[..] [ taskGroup-0] INFO  TaskGroupContainer   - The taskGroupId=[0] started [1] channels for [1] tasks.
+[..] [ taskGroup-0] INFO  Channel              - The Channel set byte_speed_limit to -1, No bps activated.
+[..] [ taskGroup-0] INFO  Channel              - The Channel set record_speed_limit to -1, No tps activated.
+[..] [  reader-0-0] INFO  JsonReader$Task      - reading file : [[CWD]/./data/items.json]
+1	alpha	95.5	const
+2	beta 测试	88.0	const
+[..] [       job-0] INFO  StandAloneScheduler  - The scheduler has completed all tasks.
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] perform post work.
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [jsonfilereader] perform post work.
+[..] [       job-0] INFO  StandAloneJobContainerCommunicator - Total 2 records, 46 bytes | [..] | Error 0 records, 0 bytes |  All Task [..] |  All Task [..] | Percentage 100.00%
+[..] [       job-0] INFO  JobContainer         - 
+[..]
+[..]
+[..]
+Total   bytes             :                  46
+[..]
+[..]
+Number of rec             :                   2
+Failed record             :                   0
+

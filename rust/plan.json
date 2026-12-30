@@ -1,0 +1,4157 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "java",
+  "summary": {
+    "packages": 9,
+    "source_files": 132,
+    "test_files": 0,
+    "ui_files": 0,
+    "loc": 16666,
+    "units": 16,
+    "ready": 8,
+    "caution": 8,
+    "blocked": 0,
+    "keep": 0,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "addax-core",
+      "dir": "core",
+      "order": 1,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "core/src/main/java/com/wgzhao/addax/core/compress/",
+        "core/src/main/java/com/wgzhao/addax/core/constant/",
+        "core/src/main/java/com/wgzhao/addax/core/meta/"
+      ]
+    },
+    {
+      "name": "addax-gen",
+      "dir": "lib/addax-gen",
+      "order": 2,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/"
+      ]
+    },
+    {
+      "name": "addax-storage",
+      "dir": "lib/addax-storage",
+      "order": 3,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/"
+      ]
+    },
+    {
+      "name": "httpreader",
+      "dir": "plugin/reader/httpreader",
+      "order": 4,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/"
+      ]
+    },
+    {
+      "name": "jsonfilereader",
+      "dir": "plugin/reader/jsonfilereader",
+      "order": 5,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/"
+      ]
+    },
+    {
+      "name": "streamreader",
+      "dir": "plugin/reader/streamreader",
+      "order": 6,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/"
+      ]
+    },
+    {
+      "name": "txtfilereader",
+      "dir": "plugin/reader/txtfilereader",
+      "order": 7,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/"
+      ]
+    },
+    {
+      "name": "streamwriter",
+      "dir": "plugin/writer/streamwriter",
+      "order": 8,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/"
+      ]
+    },
+    {
+      "name": "txtfilewriter",
+      "dir": "plugin/writer/txtfilewriter",
+      "order": 9,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "core/src/main/java/com/wgzhao/addax/core/",
+      "package": "addax-core",
+      "files": [
+        "core/src/main/java/com/wgzhao/addax/core/AbstractContainer.java",
+        "core/src/main/java/com/wgzhao/addax/core/Engine.java",
+        "core/src/main/java/com/wgzhao/addax/core/config/JobConfig.java",
+        "core/src/main/java/com/wgzhao/addax/core/config/TaskConfig.java",
+        "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/BoolColumn.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/BytesColumn.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/Column.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/ColumnEntry.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/DateColumn.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/DoubleColumn.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/LongColumn.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/Record.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/StringColumn.java",
+        "core/src/main/java/com/wgzhao/addax/core/element/TimestampColumn.java",
+        "core/src/main/java/com/wgzhao/addax/core/exception/AddaxException.java",
+        "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java",
+        "core/src/main/java/com/wgzhao/addax/core/job/scheduler/StandAloneScheduler.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/AbstractJobPlugin.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/AbstractPlugin.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/AbstractTaskPlugin.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/JobPluginCollector.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/PluginCollector.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/Pluginable.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/RecordReceiver.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/RecordSender.java",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/TaskPluginCollector.java",
+        "core/src/main/java/com/wgzhao/addax/core/spi/ErrorCode.java",
+        "core/src/main/java/com/wgzhao/addax/core/spi/Reader.java",
+        "core/src/main/java/com/wgzhao/addax/core/spi/Writer.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/PerfRecord.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/PerfTrace.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/VMInfo.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/communication/Communication.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/communication/CommunicationTool.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/communication/LocalTGCommunicationManager.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/AbstractContainerCommunicator.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/job/StandAloneJobContainerCommunicator.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/taskgroup/StandaloneTGContainerCommunicator.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/DefaultJobPluginCollector.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/AbstractTaskPluginCollector.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/StdoutPluginCollector.java",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/util/DirtyRecord.java",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/TaskGroupContainer.java",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/TaskMonitor.java",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/AbstractRunner.java",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/ReaderRunner.java",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/TaskGroupContainerRunner.java",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/WriterRunner.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/channel/Channel.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/channel/memory/MemoryChannel.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/BufferedRecordExchanger.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/BufferedRecordTransformerExchanger.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/TransformerExchanger.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/record/DefaultRecord.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/record/TerminateRecord.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/ComplexTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/ComplexTransformerProxy.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/FilterTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/GroovyTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/GroovyTransformerStaticUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/MapTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/NullToDefaultTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/PadTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/ReplaceTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/SubstrTransformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/Transformer.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/TransformerExecution.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/TransformerExecutionParas.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/TransformerInfo.java",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/TransformerRegistry.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/ClassSize.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/ClassUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/ConfigParser.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/Configuration.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/ConfigurationValidate.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/EncryptUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/ErrorRecordChecker.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/HostUtils.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/ListUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/MathUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/OverFlowUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/RangeSplitUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/RetryUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/ShellUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/StrUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/TransformerUtil.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/ClassLoaderSwapper.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/CoreConstant.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/JarLoader.java",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java"
+      ],
+      "loc": 9935,
+      "wave": 1,
+      "readiness": 0,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 34,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/element/DoubleColumn.java:49",
+            "core/src/main/java/com/wgzhao/addax/core/element/LongColumn.java:62",
+            "core/src/main/java/com/wgzhao/addax/core/element/LongColumn.java:79"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 31,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:59",
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:579",
+            "core/src/main/java/com/wgzhao/addax/core/statistics/VMInfo.java:29"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 9,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:142",
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:708",
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:725"
+          ]
+        },
+        {
+          "risk": "regex-syntax",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/transport/transformer/FilterTransformer.java:34",
+            "core/src/main/java/com/wgzhao/addax/core/transport/transformer/FilterTransformer.java:35",
+            "core/src/main/java/com/wgzhao/addax/core/util/StrUtil.java:27"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 464,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/Engine.java:127",
+            "core/src/main/java/com/wgzhao/addax/core/Engine.java:153",
+            "core/src/main/java/com/wgzhao/addax/core/config/JobConfig.java:191"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 185,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/Engine.java:101",
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:61",
+            "core/src/main/java/com/wgzhao/addax/core/element/BoolColumn.java:69"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 58,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61",
+            "core/src/main/java/com/wgzhao/addax/core/job/scheduler/StandAloneScheduler.java:36",
+            "core/src/main/java/com/wgzhao/addax/core/job/scheduler/StandAloneScheduler.java:37"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 52,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/element/BoolColumn.java:32",
+            "core/src/main/java/com/wgzhao/addax/core/element/BytesColumn.java:33",
+            "core/src/main/java/com/wgzhao/addax/core/element/DateColumn.java:39"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 48,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:61",
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:99",
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:100"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 42,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:61",
+            "core/src/main/java/com/wgzhao/addax/core/element/BytesColumn.java:81",
+            "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:206"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 41,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/config/JobConfig.java:179",
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:129",
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:134"
+          ]
+        },
+        {
+          "risk": "app-state",
+          "severity": "medium",
+          "count": 41,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:238",
+            "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:239",
+            "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:240"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 28,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:194",
+            "core/src/main/java/com/wgzhao/addax/core/element/DateColumn.java:279",
+            "core/src/main/java/com/wgzhao/addax/core/element/DateColumn.java:303"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 26,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/BufferedRecordExchanger.java:34",
+            "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/BufferedRecordExchanger.java:98",
+            "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/BufferedRecordExchanger.java:105"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 472,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/Engine.java:147",
+            "core/src/main/java/com/wgzhao/addax/core/Engine.java:152",
+            "core/src/main/java/com/wgzhao/addax/core/Engine.java:175"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 33,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:77",
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:117",
+            "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:192"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "core/src/main/java/com/wgzhao/addax/core/constant/",
+        "core/src/main/java/com/wgzhao/addax/core/meta/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.alibaba",
+        "com.wgzhao",
+        "groovy.lang",
+        "org.apache.commons",
+        "org.codehaus",
+        "org.slf4j",
+        "org.yaml"
+      ],
+      "direct_tests": 0,
+      "fan_in": 10,
+      "density": 1.4,
+      "priority": 7,
+      "exports": 124,
+      "bridgeable": 8,
+      "parse_errors": 0,
+      "notes": [
+        "4 Maven dependencies not in the crate table: check them by hand.",
+        "One unit with `core/src/main/java/com/wgzhao/addax/core/config/`, `core/src/main/java/com/wgzhao/addax/core/container/util/`, `core/src/main/java/com/wgzhao/addax/core/element/`, `core/src/main/java/com/wgzhao/addax/core/exception/`, `core/src/main/java/com/wgzhao/addax/core/job/`, `core/src/main/java/com/wgzhao/addax/core/job/scheduler/`, `core/src/main/java/com/wgzhao/addax/core/plugin/`, `core/src/main/java/com/wgzhao/addax/core/spi/`, `core/src/main/java/com/wgzhao/addax/core/statistics/`, `core/src/main/java/com/wgzhao/addax/core/statistics/communication/`, `core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/`, `core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/job/`, `core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/taskgroup/`, `core/src/main/java/com/wgzhao/addax/core/statistics/plugin/`, `core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/`, `core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/util/`, `core/src/main/java/com/wgzhao/addax/core/taskgroup/`, `core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/`, `core/src/main/java/com/wgzhao/addax/core/transport/channel/`, `core/src/main/java/com/wgzhao/addax/core/transport/channel/memory/`, `core/src/main/java/com/wgzhao/addax/core/transport/exchanger/`, `core/src/main/java/com/wgzhao/addax/core/transport/record/`, `core/src/main/java/com/wgzhao/addax/core/transport/transformer/`, `core/src/main/java/com/wgzhao/addax/core/util/`, `core/src/main/java/com/wgzhao/addax/core/util/container/`: they import each other, so they are ported together.",
+        "No tests found: write characterization tests against the original code first.",
+        "`bind` is defined twice. Check `core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51` and `core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58` before bridging the unit.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/base/`, `core/src/main/java/com/wgzhao/addax/core/constant/`, `core/src/main/java/com/wgzhao/addax/core/meta/` before porting."
+      ],
+      "merged": [
+        "core/src/main/java/com/wgzhao/addax/core/config/",
+        "core/src/main/java/com/wgzhao/addax/core/container/util/",
+        "core/src/main/java/com/wgzhao/addax/core/element/",
+        "core/src/main/java/com/wgzhao/addax/core/exception/",
+        "core/src/main/java/com/wgzhao/addax/core/job/",
+        "core/src/main/java/com/wgzhao/addax/core/job/scheduler/",
+        "core/src/main/java/com/wgzhao/addax/core/plugin/",
+        "core/src/main/java/com/wgzhao/addax/core/spi/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/communication/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/job/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/taskgroup/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/",
+        "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/util/",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/",
+        "core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/",
+        "core/src/main/java/com/wgzhao/addax/core/transport/channel/",
+        "core/src/main/java/com/wgzhao/addax/core/transport/channel/memory/",
+        "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/",
+        "core/src/main/java/com/wgzhao/addax/core/transport/record/",
+        "core/src/main/java/com/wgzhao/addax/core/transport/transformer/",
+        "core/src/main/java/com/wgzhao/addax/core/util/",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/"
+      ]
+    },
+    {
+      "id": "core/src/main/java/com/wgzhao/addax/core/base/",
+      "package": "addax-core",
+      "files": [
+        "core/src/main/java/com/wgzhao/addax/core/base/BaseObject.java",
+        "core/src/main/java/com/wgzhao/addax/core/base/Constant.java",
+        "core/src/main/java/com/wgzhao/addax/core/base/HBaseConstant.java",
+        "core/src/main/java/com/wgzhao/addax/core/base/HBaseKey.java",
+        "core/src/main/java/com/wgzhao/addax/core/base/Key.java"
+      ],
+      "loc": 205,
+      "wave": 0,
+      "readiness": 58,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/base/Constant.java:49",
+            "core/src/main/java/com/wgzhao/addax/core/base/Constant.java:52",
+            "core/src/main/java/com/wgzhao/addax/core/base/Constant.java:54"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/base/Constant.java:35",
+            "core/src/main/java/com/wgzhao/addax/core/base/HBaseConstant.java:56"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/base/HBaseConstant.java:20",
+            "core/src/main/java/com/wgzhao/addax/core/base/HBaseKey.java:21"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/base/BaseObject.java:38"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/base/HBaseConstant.java:45",
+            "core/src/main/java/com/wgzhao/addax/core/base/HBaseConstant.java:46"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "org.apache.commons"
+      ],
+      "direct_tests": 0,
+      "fan_in": 9,
+      "density": 0.0,
+      "priority": 39,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "core/src/main/java/com/wgzhao/addax/core/compress/",
+      "package": "addax-core",
+      "files": [
+        "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java",
+        "core/src/main/java/com/wgzhao/addax/core/compress/ZipCycleInputStream.java",
+        "core/src/main/java/com/wgzhao/addax/core/compress/ZipCycleOutputStream.java"
+      ],
+      "loc": 202,
+      "wave": 0,
+      "readiness": 64,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:78",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:130",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:145"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:181",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:182",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:183"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/compress/ZipCycleInputStream.java:43",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ZipCycleInputStream.java:45",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ZipCycleInputStream.java:52"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:53",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ZipCycleInputStream.java:26",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ZipCycleOutputStream.java:26"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 9,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:76",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:88",
+            "core/src/main/java/com/wgzhao/addax/core/compress/ExpandLzopInputStream.java:94"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "org.anarres",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 3,
+      "density": 0.5,
+      "priority": 43,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "1 Maven dependency not in the crate table: check it by hand.",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "core/src/main/java/com/wgzhao/addax/core/constant/",
+      "package": "addax-core",
+      "files": [
+        "core/src/main/java/com/wgzhao/addax/core/constant/PluginType.java",
+        "core/src/main/java/com/wgzhao/addax/core/constant/Type.java"
+      ],
+      "loc": 20,
+      "wave": 0,
+      "readiness": 97,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 2,
+      "density": 0.0,
+      "priority": 51,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "core/src/main/java/com/wgzhao/addax/core/meta/",
+      "package": "addax-core",
+      "files": [
+        "core/src/main/java/com/wgzhao/addax/core/meta/State.java",
+        "core/src/main/java/com/wgzhao/addax/core/meta/TaskState.java"
+      ],
+      "loc": 93,
+      "wave": 0,
+      "readiness": 88,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/meta/TaskState.java:60",
+            "core/src/main/java/com/wgzhao/addax/core/meta/TaskState.java:80",
+            "core/src/main/java/com/wgzhao/addax/core/meta/TaskState.java:102"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 3,
+          "samples": [
+            "core/src/main/java/com/wgzhao/addax/core/meta/TaskState.java:80",
+            "core/src/main/java/com/wgzhao/addax/core/meta/TaskState.java:92",
+            "core/src/main/java/com/wgzhao/addax/core/meta/TaskState.java:103"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 0.0,
+      "priority": 54,
+      "exports": 1,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "No export can be bridged: `running` stays in Java: uses the class `TaskState`. Pass what it reads in as a parameter, or change the signature, an API change.",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/",
+      "package": "addax-gen",
+      "files": [
+        "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java",
+        "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/ConnectionString.java"
+      ],
+      "loc": 696,
+      "wave": 2,
+      "readiness": 24,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 26,
+          "samples": [
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:173",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:174",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:297"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:496",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/ConnectionString.java:63"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 30,
+          "samples": [
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:189",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:229",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:242"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:166",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:173",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:241"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:217",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:566",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:589"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 21,
+          "samples": [
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:183",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:187",
+            "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:194"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.alibaba",
+        "com.wgzhao"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 4.6,
+      "priority": 19,
+      "exports": 2,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "No export can be bridged: `main` stays in Java: returns nothing: the recording only compares return values, so a port that does nothing would pass. Porting it means adding a data-only function, an API change.",
+        "2 Maven dependencies not in the crate table: check them by hand.",
+        "Imports `lib/addax-rdbms/src/main/java/com/wgzhao/addax/rdbms/util/`, which this plan leaves out: plan it with `--include` if the port needs it.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/` before porting."
+      ]
+    },
+    {
+      "id": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/",
+      "package": "addax-storage",
+      "files": [
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java"
+      ],
+      "loc": 416,
+      "wave": 2,
+      "readiness": 49,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:259",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:382",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:383"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 25,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:181",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:188",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:259"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:301",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:302"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:436"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 43,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:143",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:144",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/StorageReaderUtil.java:148"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "core/src/main/java/com/wgzhao/addax/core/compress/",
+        "core/src/main/java/com/wgzhao/addax/core/constant/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.alibaba",
+        "com.wgzhao",
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 2,
+      "density": 2.6,
+      "priority": 37,
+      "exports": 6,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "No export can be bridged: `readFromStream` stays in Java: uses the class `InputStream`. Pass what it reads in as a parameter, or change the signature, an API change.",
+        "2 Maven dependencies not in the crate table: check them by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `core/src/main/java/com/wgzhao/addax/core/compress/`, `core/src/main/java/com/wgzhao/addax/core/constant/` before porting."
+      ]
+    },
+    {
+      "id": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/",
+      "package": "addax-storage",
+      "files": [
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java"
+      ],
+      "loc": 261,
+      "wave": 2,
+      "readiness": 60,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:48",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:68",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:237"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:112",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:231",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:305"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:264",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:302",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:324"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:363",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:364"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:191"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 15,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:113",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:117",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:120"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:392"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/compress/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 4,
+      "density": 1.1,
+      "priority": 42,
+      "exports": 5,
+      "bridgeable": 1,
+      "parse_errors": 0,
+      "notes": [
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/compress/` before porting."
+      ]
+    },
+    {
+      "id": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/",
+      "package": "addax-storage",
+      "files": [
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java"
+      ],
+      "loc": 438,
+      "wave": 3,
+      "readiness": 37,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 8,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:220",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:271",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:298"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:61",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:88",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:266"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 25,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:179",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:220",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:223"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:584",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:590",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:719"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:130",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:132"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:600",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:601"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 21,
+          "samples": [
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:152",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:158",
+            "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:159"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "core/src/main/java/com/wgzhao/addax/core/compress/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.wgzhao",
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 3.4,
+      "priority": 32,
+      "exports": 5,
+      "bridgeable": 1,
+      "parse_errors": 0,
+      "notes": [
+        "1 Maven dependency not in the crate table: check it by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `core/src/main/java/com/wgzhao/addax/core/compress/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/` before porting."
+      ]
+    },
+    {
+      "id": "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/",
+      "package": "httpreader",
+      "files": [
+        "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpKey.java",
+        "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java"
+      ],
+      "loc": 905,
+      "wave": 2,
+      "readiness": 17,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:167",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:948"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 64,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:113",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:123",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:131"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 7,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:483",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:488",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:709"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 6,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpKey.java:26",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:85",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:129"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:64",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:65",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:66"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:295",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:851",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:868"
+          ]
+        },
+        {
+          "risk": "reflection",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:267",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:841",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:928"
+          ]
+        },
+        {
+          "risk": "app-state",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:557"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 62,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:203",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:208",
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:225"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/HttpReader.java:558"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.alibaba",
+        "com.wgzhao",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.7,
+      "priority": 17,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "2 Maven dependencies not in the crate table: check them by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/` before porting."
+      ]
+    },
+    {
+      "id": "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/",
+      "package": "jsonfilereader",
+      "files": [
+        "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonKey.java",
+        "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java"
+      ],
+      "loc": 469,
+      "wave": 3,
+      "readiness": 51,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 29,
+          "samples": [
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:117",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:135",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:137"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 11,
+          "samples": [
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:154",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:358",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:365"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonKey.java:26",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:77",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:131"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:191",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:479"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 37,
+          "samples": [
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:95",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:110",
+            "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/JsonReader.java:122"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.jayway",
+        "com.wgzhao",
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.9,
+      "priority": 39,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "2 Maven dependencies not in the crate table: check them by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/` before porting."
+      ]
+    },
+    {
+      "id": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/",
+      "package": "streamreader",
+      "files": [
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/Generator.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/StreamConstant.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/StreamReader.java"
+      ],
+      "loc": 608,
+      "wave": 2,
+      "readiness": 25,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 5,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:141",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:150",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/Generator.java:38"
+          ]
+        },
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/Generator.java:135"
+          ]
+        },
+        {
+          "risk": "callbacks",
+          "severity": "medium",
+          "count": 19,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/Generator.java:59",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/Generator.java:61",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/Generator.java:63"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 10,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:193",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:263",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:268"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:280",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:283",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:286"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:89",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:102",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:110"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:324",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:384",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:385"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:287",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:290"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 31,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:199",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:227",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:295"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 2,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:411",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/Generator.java:87"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.wgzhao",
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 1.3,
+      "priority": 20,
+      "exports": 3,
+      "bridgeable": 1,
+      "parse_errors": 0,
+      "notes": [
+        "1 Maven dependency not in the crate table: check it by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/` before porting."
+      ]
+    },
+    {
+      "id": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/",
+      "package": "streamreader",
+      "files": [
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/AddressUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/BankUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/CommonUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/CompanyUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/EmailUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/GeoUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/IdCardUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/JobUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/PersonUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/PhoneUtil.java",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/StockUtil.java"
+      ],
+      "loc": 1735,
+      "wave": 0,
+      "readiness": 39,
+      "status": "caution",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 3,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/BankUtil.java:85",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/BankUtil.java:94",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/IdCardUtil.java:359"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 2,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/GeoUtil.java:1002",
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/IdCardUtil.java:364"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/IdCardUtil.java:362"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/CommonUtil.java:56"
+          ]
+        },
+        {
+          "risk": "clock-and-random",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/IdCardUtil.java:341"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "org.apache.commons"
+      ],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 0.3,
+      "priority": 25,
+      "exports": 24,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "No export can be bridged: `nextAddress` stays in Java: uses the class `RandomGenerator`. Pass what it reads in as a parameter, or change the signature, an API change.",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/",
+      "package": "txtfilereader",
+      "files": [
+        "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java"
+      ],
+      "loc": 220,
+      "wave": 3,
+      "readiness": 67,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:183",
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:193"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 12,
+          "samples": [
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:62",
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:83",
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:88"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:54",
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:58",
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:234"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:86"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 14,
+          "samples": [
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:84",
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:89",
+            "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/TxtFileReader.java:95"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.wgzhao",
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 3.6,
+      "priority": 49,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "1 Maven dependency not in the crate table: check it by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/` before porting."
+      ]
+    },
+    {
+      "id": "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/",
+      "package": "streamwriter",
+      "files": [
+        "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamKey.java",
+        "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java"
+      ],
+      "loc": 224,
+      "wave": 2,
+      "readiness": 61,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:235"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:78",
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:79",
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:154"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 4,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamKey.java:26",
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:49",
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:68"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:247"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:253"
+          ]
+        },
+        {
+          "risk": "concurrency",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:41"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:131"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 13,
+          "samples": [
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:88",
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:91",
+            "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/StreamWriter.java:100"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.wgzhao",
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 3.1,
+      "priority": 45,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "1 Maven dependency not in the crate table: check it by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/` before porting."
+      ]
+    },
+    {
+      "id": "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/",
+      "package": "txtfilewriter",
+      "files": [
+        "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java"
+      ],
+      "loc": 239,
+      "wave": 4,
+      "readiness": 65,
+      "status": "ready",
+      "bridge": "jni",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 2,
+          "samples": [
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:44",
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:197"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:203"
+          ]
+        },
+        {
+          "risk": "null-references",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:75",
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:84",
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:87"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 3,
+          "samples": [
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:67",
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:71",
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:209"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 21,
+          "samples": [
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:104",
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:110",
+            "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/TxtFileWriter.java:115"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "core/src/main/java/com/wgzhao/addax/core/",
+        "core/src/main/java/com/wgzhao/addax/core/base/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [
+        "com.wgzhao",
+        "org.apache.commons",
+        "org.slf4j"
+      ],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.8,
+      "priority": 44,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "1 Maven dependency not in the crate table: check it by hand.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/` before porting."
+      ]
+    }
+  ],
+  "start_here": [],
+  "dependencies": [
+    {
+      "name": "com.wgzhao",
+      "used_by": 10,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "com.alibaba",
+      "used_by": 4,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "com.jayway",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "groovy.lang",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "org.anarres",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "org.codehaus",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    },
+    {
+      "name": "org.apache.commons",
+      "used_by": 11,
+      "crates": "std, itertools",
+      "fit": "partial",
+      "note": ""
+    },
+    {
+      "name": "org.slf4j",
+      "used_by": 11,
+      "crates": "tracing",
+      "fit": "good",
+      "note": ""
+    },
+    {
+      "name": "org.yaml",
+      "used_by": 1,
+      "crates": "serde_yaml_ng",
+      "fit": "good",
+      "note": ""
+    }
+  ],
+  "whole_app": {
+    "shape": "cli",
+    "entry_points": [
+      {
+        "kind": "cli",
+        "path": "core/src/main/java/com/wgzhao/addax/core/Engine.java",
+        "evidence": "`public static void main(` at core/src/main/java/com/wgzhao/addax/core/Engine.java:162"
+      },
+      {
+        "kind": "cli",
+        "path": "core/src/main/java/com/wgzhao/addax/core/util/EncryptUtil.java",
+        "evidence": "`public static void main(` at core/src/main/java/com/wgzhao/addax/core/util/EncryptUtil.java:134"
+      },
+      {
+        "kind": "cli",
+        "path": "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java",
+        "evidence": "`public static void main(` at lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java:111"
+      }
+    ],
+    "dependencies": [
+      {
+        "name": "com.wgzhao",
+        "names": [
+          "com.wgzhao"
+        ],
+        "declared": false,
+        "used_by": 10,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.alibaba",
+        "names": [
+          "com.alibaba"
+        ],
+        "declared": false,
+        "used_by": 4,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.jayway",
+        "names": [
+          "com.jayway"
+        ],
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "groovy.lang",
+        "names": [
+          "groovy.lang"
+        ],
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.anarres",
+        "names": [
+          "org.anarres"
+        ],
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.codehaus",
+        "names": [
+          "org.codehaus"
+        ],
+        "declared": false,
+        "used_by": 1,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "at.yawk.lz4:lz4-java",
+        "names": [
+          "at.yawk.lz4:lz4-java"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.alibaba.fastjson2:fastjson2",
+        "names": [
+          "com.alibaba.fastjson2:fastjson2"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.alibaba:druid",
+        "names": [
+          "com.alibaba:druid"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.amazonaws:aws-java-sdk-s3",
+        "names": [
+          "com.amazonaws:aws-java-sdk-s3"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.amazonaws:aws-java-sdk-sts",
+        "names": [
+          "com.amazonaws:aws-java-sdk-sts"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.clickhouse:clickhouse-jdbc",
+        "names": [
+          "com.clickhouse:clickhouse-jdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.databend:databend-jdbc",
+        "names": [
+          "com.databend:databend-jdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.datastax.cassandra:cassandra-driver-core",
+        "names": [
+          "com.datastax.cassandra:cassandra-driver-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.esotericsoftware:kryo",
+        "names": [
+          "com.esotericsoftware:kryo"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.fasterxml.woodstox:woodstox-core",
+        "names": [
+          "com.fasterxml.woodstox:woodstox-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.github.albfernandez:javadbf",
+        "names": [
+          "com.github.albfernandez:javadbf"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.github.luben:zstd-jni",
+        "names": [
+          "com.github.luben:zstd-jni"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.github.mwiede:jsch",
+        "names": [
+          "com.github.mwiede:jsch"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.google.cloud:google-cloud-bigquery",
+        "names": [
+          "com.google.cloud:google-cloud-bigquery"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.ibm.db2.jcc:db2jcc",
+        "names": [
+          "com.ibm.db2.jcc:db2jcc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.influxdb:influxdb-client-java",
+        "names": [
+          "com.influxdb:influxdb-client-java"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.jayway.jsonpath:json-path",
+        "names": [
+          "com.jayway.jsonpath:json-path"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.microsoft.sqlserver:mssql-jdbc",
+        "names": [
+          "com.microsoft.sqlserver:mssql-jdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.moilioncircle:redis-replicator",
+        "names": [
+          "com.moilioncircle:redis-replicator"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.oracle.database.jdbc:ojdbc8",
+        "names": [
+          "com.oracle.database.jdbc:ojdbc8"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.sap.cloud.db.jdbc:ngdbc",
+        "names": [
+          "com.sap.cloud.db.jdbc:ngdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.taosdata.jdbc:taos-jdbcdriver",
+        "names": [
+          "com.taosdata.jdbc:taos-jdbcdriver"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.wgzhao.addax:addax-core",
+        "names": [
+          "com.wgzhao.addax:addax-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.wgzhao.addax:addax-rdbms",
+        "names": [
+          "com.wgzhao.addax:addax-rdbms"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "com.wgzhao.addax:addax-storage",
+        "names": [
+          "com.wgzhao.addax:addax-storage"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "commons-cli:commons-cli",
+        "names": [
+          "commons-cli:commons-cli"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "commons-codec:commons-codec",
+        "names": [
+          "commons-codec:commons-codec"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "commons-io:commons-io",
+        "names": [
+          "commons-io:commons-io"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "commons-lang:commons-lang",
+        "names": [
+          "commons-lang:commons-lang"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "commons-net:commons-net",
+        "names": [
+          "commons-net:commons-net"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.airlift:aircompressor",
+        "names": [
+          "io.airlift:aircompressor"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.delta:delta-kernel-api",
+        "names": [
+          "io.delta:delta-kernel-api"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.delta:delta-kernel-defaults",
+        "names": [
+          "io.delta:delta-kernel-defaults"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.github.spannm:ucanaccess",
+        "names": [
+          "io.github.spannm:ucanaccess"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.netty:netty-codec",
+        "names": [
+          "io.netty:netty-codec"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.netty:netty-common",
+        "names": [
+          "io.netty:netty-common"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.netty:netty-handler",
+        "names": [
+          "io.netty:netty-handler"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "io.netty:netty-transport",
+        "names": [
+          "io.netty:netty-transport"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "jdbc.sybase:jconn4",
+        "names": [
+          "jdbc.sybase:jconn4"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "net.minidev:json-smart",
+        "names": [
+          "net.minidev:json-smart"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "ognl:ognl",
+        "names": [
+          "ognl:ognl"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "oracle:sdoapi",
+        "names": [
+          "oracle:sdoapi"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.anarres.lzo:lzo-core",
+        "names": [
+          "org.anarres.lzo:lzo-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.arrow:flight-sql-jdbc-core",
+        "names": [
+          "org.apache.arrow:flight-sql-jdbc-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.avro:avro",
+        "names": [
+          "org.apache.avro:avro"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.curator:curator-framework",
+        "names": [
+          "org.apache.curator:curator-framework"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hadoop:hadoop-aws",
+        "names": [
+          "org.apache.hadoop:hadoop-aws"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hadoop:hadoop-common",
+        "names": [
+          "org.apache.hadoop:hadoop-common"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hadoop:hadoop-hdfs-client",
+        "names": [
+          "org.apache.hadoop:hadoop-hdfs-client"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hadoop:hadoop-mapreduce-client-core",
+        "names": [
+          "org.apache.hadoop:hadoop-mapreduce-client-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hbase:hbase-client",
+        "names": [
+          "org.apache.hbase:hbase-client"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hbase:hbase-common",
+        "names": [
+          "org.apache.hbase:hbase-common"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive.shims:hive-shims-common",
+        "names": [
+          "org.apache.hive.shims:hive-shims-common"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive:hive-common",
+        "names": [
+          "org.apache.hive:hive-common"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive:hive-jdbc",
+        "names": [
+          "org.apache.hive:hive-jdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive:hive-serde",
+        "names": [
+          "org.apache.hive:hive-serde"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive:hive-service",
+        "names": [
+          "org.apache.hive:hive-service"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive:hive-service-rpc",
+        "names": [
+          "org.apache.hive:hive-service-rpc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive:hive-standalone-metastore",
+        "names": [
+          "org.apache.hive:hive-standalone-metastore"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.hive:hive-storage-api",
+        "names": [
+          "org.apache.hive:hive-storage-api"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-api",
+        "names": [
+          "org.apache.iceberg:iceberg-api"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-arrow",
+        "names": [
+          "org.apache.iceberg:iceberg-arrow"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-aws",
+        "names": [
+          "org.apache.iceberg:iceberg-aws"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-common",
+        "names": [
+          "org.apache.iceberg:iceberg-common"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-core",
+        "names": [
+          "org.apache.iceberg:iceberg-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-data",
+        "names": [
+          "org.apache.iceberg:iceberg-data"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-hive-metastore",
+        "names": [
+          "org.apache.iceberg:iceberg-hive-metastore"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-orc",
+        "names": [
+          "org.apache.iceberg:iceberg-orc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iceberg:iceberg-parquet",
+        "names": [
+          "org.apache.iceberg:iceberg-parquet"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iotdb:iotdb-jdbc",
+        "names": [
+          "org.apache.iotdb:iotdb-jdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.iotdb:iotdb-session",
+        "names": [
+          "org.apache.iotdb:iotdb-session"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.kudu:kudu-client",
+        "names": [
+          "org.apache.kudu:kudu-client"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.orc:orc-core",
+        "names": [
+          "org.apache.orc:orc-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.paimon:paimon-core",
+        "names": [
+          "org.apache.paimon:paimon-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.paimon:paimon-format",
+        "names": [
+          "org.apache.paimon:paimon-format"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.parquet:parquet-avro",
+        "names": [
+          "org.apache.parquet:parquet-avro"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.parquet:parquet-hadoop-bundle",
+        "names": [
+          "org.apache.parquet:parquet-hadoop-bundle"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.phoenix:phoenix-queryserver-client",
+        "names": [
+          "org.apache.phoenix:phoenix-queryserver-client"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.poi:poi",
+        "names": [
+          "org.apache.poi:poi"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.poi:poi-ooxml",
+        "names": [
+          "org.apache.poi:poi-ooxml"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.thrift:libthrift",
+        "names": [
+          "org.apache.thrift:libthrift"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.zookeeper:zookeeper",
+        "names": [
+          "org.apache.zookeeper:zookeeper"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.codehaus.groovy:groovy",
+        "names": [
+          "org.codehaus.groovy:groovy"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.codehaus.janino:janino",
+        "names": [
+          "org.codehaus.janino:janino"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.duckdb:duckdb_jdbc",
+        "names": [
+          "org.duckdb:duckdb_jdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.fusesource.jansi:jansi",
+        "names": [
+          "org.fusesource.jansi:jansi"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.locationtech.jts:jts-core",
+        "names": [
+          "org.locationtech.jts:jts-core"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.mongodb:mongo-java-driver",
+        "names": [
+          "org.mongodb:mongo-java-driver"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.tukaani:xz",
+        "names": [
+          "org.tukaani:xz"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "software.amazon.awssdk:s3",
+        "names": [
+          "software.amazon.awssdk:s3"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": null,
+        "fit": "unknown",
+        "note": ""
+      },
+      {
+        "name": "org.apache.commons:commons-compress",
+        "names": [
+          "org.apache.commons",
+          "org.apache.commons:commons-compress",
+          "org.apache.commons:commons-csv",
+          "org.apache.commons:commons-dbcp2",
+          "org.apache.commons:commons-exec",
+          "org.apache.commons:commons-lang3",
+          "org.apache.commons:commons-text"
+        ],
+        "declared": true,
+        "used_by": 11,
+        "crates": "std, itertools",
+        "fit": "partial",
+        "note": ""
+      },
+      {
+        "name": "com.google.guava:guava",
+        "names": [
+          "com.google.guava:guava"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "std, itertools, indexmap",
+        "fit": "partial",
+        "note": "Guava spans many crates"
+      },
+      {
+        "name": "org.apache.kafka:kafka-clients",
+        "names": [
+          "org.apache.kafka:kafka-clients"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "rdkafka",
+        "fit": "partial",
+        "note": "librdkafka bindings; the client API differs"
+      },
+      {
+        "name": "ch.qos.logback:logback-classic",
+        "names": [
+          "ch.qos.logback:logback-classic",
+          "ch.qos.logback:logback-core",
+          "org.apache.logging.log4j:log4j-to-slf4j",
+          "org.slf4j",
+          "org.slf4j:log4j-over-slf4j",
+          "org.slf4j:slf4j-api"
+        ],
+        "declared": true,
+        "used_by": 11,
+        "crates": "tracing",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "org.yaml:snakeyaml",
+        "names": [
+          "org.yaml",
+          "org.yaml:snakeyaml"
+        ],
+        "declared": true,
+        "used_by": 1,
+        "crates": "serde_yaml_ng",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "com.fasterxml.jackson.core:jackson-annotations",
+        "names": [
+          "com.fasterxml.jackson.core:jackson-annotations",
+          "com.fasterxml.jackson.core:jackson-core",
+          "com.fasterxml.jackson.core:jackson-databind",
+          "com.fasterxml.jackson.datatype:jackson-datatype-jdk8",
+          "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+          "com.google.code.gson:gson"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "serde_json",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "com.google.protobuf:protobuf-java",
+        "names": [
+          "com.google.protobuf:protobuf-java"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "prost",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "com.mysql:mysql-connector-j",
+        "names": [
+          "com.mysql:mysql-connector-j"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "mysql_async, sqlx",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "org.apache.httpcomponents.client5:httpclient5-fluent",
+        "names": [
+          "org.apache.httpcomponents.client5:httpclient5-fluent",
+          "org.apache.httpcomponents:httpclient",
+          "org.apache.httpcomponents:httpcore"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "reqwest",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "org.postgresql:postgresql",
+        "names": [
+          "org.postgresql:postgresql"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "tokio-postgres, sqlx",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "org.xerial.snappy:snappy-java",
+        "names": [
+          "org.xerial.snappy:snappy-java",
+          "org.xerial:sqlite-jdbc"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "rusqlite",
+        "fit": "good",
+        "note": ""
+      },
+      {
+        "name": "redis.clients:jedis",
+        "names": [
+          "redis.clients:jedis"
+        ],
+        "declared": true,
+        "used_by": 0,
+        "crates": "redis",
+        "fit": "good",
+        "note": ""
+      }
+    ],
+    "pieces": [
+      {
+        "wave": 0,
+        "units": [
+          "core/src/main/java/com/wgzhao/addax/core/base/"
+        ],
+        "loc": 205,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "core/src/main/java/com/wgzhao/addax/core/compress/"
+        ],
+        "loc": 202,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "core/src/main/java/com/wgzhao/addax/core/constant/"
+        ],
+        "loc": 20,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "core/src/main/java/com/wgzhao/addax/core/meta/"
+        ],
+        "loc": 93,
+        "tangled": false
+      },
+      {
+        "wave": 0,
+        "units": [
+          "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/"
+        ],
+        "loc": 1735,
+        "tangled": false
+      },
+      {
+        "wave": 1,
+        "units": [
+          "core/src/main/java/com/wgzhao/addax/core/",
+          "core/src/main/java/com/wgzhao/addax/core/config/",
+          "core/src/main/java/com/wgzhao/addax/core/container/util/",
+          "core/src/main/java/com/wgzhao/addax/core/element/",
+          "core/src/main/java/com/wgzhao/addax/core/exception/",
+          "core/src/main/java/com/wgzhao/addax/core/job/",
+          "core/src/main/java/com/wgzhao/addax/core/job/scheduler/",
+          "core/src/main/java/com/wgzhao/addax/core/plugin/",
+          "core/src/main/java/com/wgzhao/addax/core/spi/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/communication/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/job/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/taskgroup/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/",
+          "core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/util/",
+          "core/src/main/java/com/wgzhao/addax/core/taskgroup/",
+          "core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/",
+          "core/src/main/java/com/wgzhao/addax/core/transport/channel/",
+          "core/src/main/java/com/wgzhao/addax/core/transport/channel/memory/",
+          "core/src/main/java/com/wgzhao/addax/core/transport/exchanger/",
+          "core/src/main/java/com/wgzhao/addax/core/transport/record/",
+          "core/src/main/java/com/wgzhao/addax/core/transport/transformer/",
+          "core/src/main/java/com/wgzhao/addax/core/util/",
+          "core/src/main/java/com/wgzhao/addax/core/util/container/"
+        ],
+        "loc": 9935,
+        "tangled": true
+      },
+      {
+        "wave": 2,
+        "units": [
+          "lib/addax-gen/src/main/java/com/wgzhao/addax/gen/"
+        ],
+        "loc": 696,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/reader/"
+        ],
+        "loc": 416,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/"
+        ],
+        "loc": 261,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "plugin/reader/httpreader/src/main/java/com/wgzhao/addax/plugin/reader/httpreader/"
+        ],
+        "loc": 905,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/"
+        ],
+        "loc": 608,
+        "tangled": false
+      },
+      {
+        "wave": 2,
+        "units": [
+          "plugin/writer/streamwriter/src/main/java/com/wgzhao/addax/plugin/writer/streamwriter/"
+        ],
+        "loc": 224,
+        "tangled": false
+      },
+      {
+        "wave": 3,
+        "units": [
+          "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/"
+        ],
+        "loc": 438,
+        "tangled": false
+      },
+      {
+        "wave": 3,
+        "units": [
+          "plugin/reader/jsonfilereader/src/main/java/com/wgzhao/addax/plugin/reader/jsonfilereader/"
+        ],
+        "loc": 469,
+        "tangled": false
+      },
+      {
+        "wave": 3,
+        "units": [
+          "plugin/reader/txtfilereader/src/main/java/com/wgzhao/addax/plugin/reader/txtfilereader/"
+        ],
+        "loc": 220,
+        "tangled": false
+      },
+      {
+        "wave": 4,
+        "units": [
+          "plugin/writer/txtfilewriter/src/main/java/com/wgzhao/addax/plugin/writer/txtfilewriter/"
+        ],
+        "loc": 239,
+        "tangled": false
+      }
+    ],
+    "decisions": [
+      {
+        "id": "D1",
+        "topic": "shape",
+        "question": "The app is a cli, entered through core/src/main/java/com/wgzhao/addax/core/Engine.java, core/src/main/java/com/wgzhao/addax/core/util/EncryptUtil.java, lib/addax-gen/src/main/java/com/wgzhao/addax/gen/AddaxGen.java. Port every entry point, in that shape?",
+        "recommendation": "Yes: a clap front door (`app front-door`) takes every command over first"
+      },
+      {
+        "id": "D2",
+        "topic": "error text",
+        "question": "`app replay` compares the original's error messages (standard error) byte for byte. Is their exact wording part of the contract (scripts or users match on it)?",
+        "recommendation": "Keep it exact (the default) when anything reads the messages; otherwise record with `--stderr status-only`, so a case that fails with the original's exit code or status passes on other wording"
+      },
+      {
+        "id": "D3",
+        "topic": "dependency com.wgzhao",
+        "question": "Which crate replaces com.wgzhao (used by 10 units)?",
+        "recommendation": "Research it against primary sources into rust/research/com.wgzhao.md before porting what uses it"
+      },
+      {
+        "id": "D4",
+        "topic": "dependency com.alibaba",
+        "question": "Which crate replaces com.alibaba (used by 4 units)?",
+        "recommendation": "Research it against primary sources into rust/research/com.alibaba.md before porting what uses it"
+      },
+      {
+        "id": "D5",
+        "topic": "dependency com.jayway",
+        "question": "Which crate replaces com.jayway (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/com.jayway.md before porting what uses it"
+      },
+      {
+        "id": "D6",
+        "topic": "dependency groovy.lang",
+        "question": "Which crate replaces groovy.lang (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/groovy.lang.md before porting what uses it"
+      },
+      {
+        "id": "D7",
+        "topic": "dependency org.anarres",
+        "question": "Which crate replaces org.anarres (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/org.anarres.md before porting what uses it"
+      },
+      {
+        "id": "D8",
+        "topic": "dependency org.codehaus",
+        "question": "Which crate replaces org.codehaus (used by 1 unit)?",
+        "recommendation": "Research it against primary sources into rust/research/org.codehaus.md before porting what uses it"
+      },
+      {
+        "id": "D9",
+        "topic": "dependency at.yawk.lz4:lz4-java",
+        "question": "Which crate replaces at.yawk.lz4:lz4-java (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/at.yawk.lz4-lz4-java.md before porting what uses it"
+      },
+      {
+        "id": "D10",
+        "topic": "dependency com.alibaba.fastjson2:fastjson2",
+        "question": "Which crate replaces com.alibaba.fastjson2:fastjson2 (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.alibaba.fastjson2-fastjson2.md before porting what uses it"
+      },
+      {
+        "id": "D11",
+        "topic": "dependency com.alibaba:druid",
+        "question": "Which crate replaces com.alibaba:druid (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.alibaba-druid.md before porting what uses it"
+      },
+      {
+        "id": "D12",
+        "topic": "dependency com.amazonaws:aws-java-sdk-s3",
+        "question": "Which crate replaces com.amazonaws:aws-java-sdk-s3 (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.amazonaws-aws-java-sdk-s3.md before porting what uses it"
+      },
+      {
+        "id": "D13",
+        "topic": "dependency com.amazonaws:aws-java-sdk-sts",
+        "question": "Which crate replaces com.amazonaws:aws-java-sdk-sts (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.amazonaws-aws-java-sdk-sts.md before porting what uses it"
+      },
+      {
+        "id": "D14",
+        "topic": "dependency com.clickhouse:clickhouse-jdbc",
+        "question": "Which crate replaces com.clickhouse:clickhouse-jdbc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.clickhouse-clickhouse-jdbc.md before porting what uses it"
+      },
+      {
+        "id": "D15",
+        "topic": "dependency com.databend:databend-jdbc",
+        "question": "Which crate replaces com.databend:databend-jdbc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.databend-databend-jdbc.md before porting what uses it"
+      },
+      {
+        "id": "D16",
+        "topic": "dependency com.datastax.cassandra:cassandra-driver-core",
+        "question": "Which crate replaces com.datastax.cassandra:cassandra-driver-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.datastax.cassandra-cassandra-driver-core.md before porting what uses it"
+      },
+      {
+        "id": "D17",
+        "topic": "dependency com.esotericsoftware:kryo",
+        "question": "Which crate replaces com.esotericsoftware:kryo (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.esotericsoftware-kryo.md before porting what uses it"
+      },
+      {
+        "id": "D18",
+        "topic": "dependency com.fasterxml.woodstox:woodstox-core",
+        "question": "Which crate replaces com.fasterxml.woodstox:woodstox-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.fasterxml.woodstox-woodstox-core.md before porting what uses it"
+      },
+      {
+        "id": "D19",
+        "topic": "dependency com.github.albfernandez:javadbf",
+        "question": "Which crate replaces com.github.albfernandez:javadbf (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.github.albfernandez-javadbf.md before porting what uses it"
+      },
+      {
+        "id": "D20",
+        "topic": "dependency com.github.luben:zstd-jni",
+        "question": "Which crate replaces com.github.luben:zstd-jni (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.github.luben-zstd-jni.md before porting what uses it"
+      },
+      {
+        "id": "D21",
+        "topic": "dependency com.github.mwiede:jsch",
+        "question": "Which crate replaces com.github.mwiede:jsch (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.github.mwiede-jsch.md before porting what uses it"
+      },
+      {
+        "id": "D22",
+        "topic": "dependency com.google.cloud:google-cloud-bigquery",
+        "question": "Which crate replaces com.google.cloud:google-cloud-bigquery (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.google.cloud-google-cloud-bigquery.md before porting what uses it"
+      },
+      {
+        "id": "D23",
+        "topic": "dependency com.ibm.db2.jcc:db2jcc",
+        "question": "Which crate replaces com.ibm.db2.jcc:db2jcc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.ibm.db2.jcc-db2jcc.md before porting what uses it"
+      },
+      {
+        "id": "D24",
+        "topic": "dependency com.influxdb:influxdb-client-java",
+        "question": "Which crate replaces com.influxdb:influxdb-client-java (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.influxdb-influxdb-client-java.md before porting what uses it"
+      },
+      {
+        "id": "D25",
+        "topic": "dependency com.jayway.jsonpath:json-path",
+        "question": "Which crate replaces com.jayway.jsonpath:json-path (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.jayway.jsonpath-json-path.md before porting what uses it"
+      },
+      {
+        "id": "D26",
+        "topic": "dependency com.microsoft.sqlserver:mssql-jdbc",
+        "question": "Which crate replaces com.microsoft.sqlserver:mssql-jdbc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.microsoft.sqlserver-mssql-jdbc.md before porting what uses it"
+      },
+      {
+        "id": "D27",
+        "topic": "dependency com.moilioncircle:redis-replicator",
+        "question": "Which crate replaces com.moilioncircle:redis-replicator (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.moilioncircle-redis-replicator.md before porting what uses it"
+      },
+      {
+        "id": "D28",
+        "topic": "dependency com.oracle.database.jdbc:ojdbc8",
+        "question": "Which crate replaces com.oracle.database.jdbc:ojdbc8 (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.oracle.database.jdbc-ojdbc8.md before porting what uses it"
+      },
+      {
+        "id": "D29",
+        "topic": "dependency com.sap.cloud.db.jdbc:ngdbc",
+        "question": "Which crate replaces com.sap.cloud.db.jdbc:ngdbc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.sap.cloud.db.jdbc-ngdbc.md before porting what uses it"
+      },
+      {
+        "id": "D30",
+        "topic": "dependency com.taosdata.jdbc:taos-jdbcdriver",
+        "question": "Which crate replaces com.taosdata.jdbc:taos-jdbcdriver (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.taosdata.jdbc-taos-jdbcdriver.md before porting what uses it"
+      },
+      {
+        "id": "D31",
+        "topic": "dependency com.wgzhao.addax:addax-core",
+        "question": "Which crate replaces com.wgzhao.addax:addax-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.wgzhao.addax-addax-core.md before porting what uses it"
+      },
+      {
+        "id": "D32",
+        "topic": "dependency com.wgzhao.addax:addax-rdbms",
+        "question": "Which crate replaces com.wgzhao.addax:addax-rdbms (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.wgzhao.addax-addax-rdbms.md before porting what uses it"
+      },
+      {
+        "id": "D33",
+        "topic": "dependency com.wgzhao.addax:addax-storage",
+        "question": "Which crate replaces com.wgzhao.addax:addax-storage (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/com.wgzhao.addax-addax-storage.md before porting what uses it"
+      },
+      {
+        "id": "D34",
+        "topic": "dependency commons-cli:commons-cli",
+        "question": "Which crate replaces commons-cli:commons-cli (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/commons-cli-commons-cli.md before porting what uses it"
+      },
+      {
+        "id": "D35",
+        "topic": "dependency commons-codec:commons-codec",
+        "question": "Which crate replaces commons-codec:commons-codec (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/commons-codec-commons-codec.md before porting what uses it"
+      },
+      {
+        "id": "D36",
+        "topic": "dependency commons-io:commons-io",
+        "question": "Which crate replaces commons-io:commons-io (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/commons-io-commons-io.md before porting what uses it"
+      },
+      {
+        "id": "D37",
+        "topic": "dependency commons-lang:commons-lang",
+        "question": "Which crate replaces commons-lang:commons-lang (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/commons-lang-commons-lang.md before porting what uses it"
+      },
+      {
+        "id": "D38",
+        "topic": "dependency commons-net:commons-net",
+        "question": "Which crate replaces commons-net:commons-net (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/commons-net-commons-net.md before porting what uses it"
+      },
+      {
+        "id": "D39",
+        "topic": "dependency io.airlift:aircompressor",
+        "question": "Which crate replaces io.airlift:aircompressor (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.airlift-aircompressor.md before porting what uses it"
+      },
+      {
+        "id": "D40",
+        "topic": "dependency io.delta:delta-kernel-api",
+        "question": "Which crate replaces io.delta:delta-kernel-api (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.delta-delta-kernel-api.md before porting what uses it"
+      },
+      {
+        "id": "D41",
+        "topic": "dependency io.delta:delta-kernel-defaults",
+        "question": "Which crate replaces io.delta:delta-kernel-defaults (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.delta-delta-kernel-defaults.md before porting what uses it"
+      },
+      {
+        "id": "D42",
+        "topic": "dependency io.github.spannm:ucanaccess",
+        "question": "Which crate replaces io.github.spannm:ucanaccess (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.github.spannm-ucanaccess.md before porting what uses it"
+      },
+      {
+        "id": "D43",
+        "topic": "dependency io.netty:netty-codec",
+        "question": "Which crate replaces io.netty:netty-codec (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.netty-netty-codec.md before porting what uses it"
+      },
+      {
+        "id": "D44",
+        "topic": "dependency io.netty:netty-common",
+        "question": "Which crate replaces io.netty:netty-common (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.netty-netty-common.md before porting what uses it"
+      },
+      {
+        "id": "D45",
+        "topic": "dependency io.netty:netty-handler",
+        "question": "Which crate replaces io.netty:netty-handler (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.netty-netty-handler.md before porting what uses it"
+      },
+      {
+        "id": "D46",
+        "topic": "dependency io.netty:netty-transport",
+        "question": "Which crate replaces io.netty:netty-transport (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/io.netty-netty-transport.md before porting what uses it"
+      },
+      {
+        "id": "D47",
+        "topic": "dependency jdbc.sybase:jconn4",
+        "question": "Which crate replaces jdbc.sybase:jconn4 (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/jdbc.sybase-jconn4.md before porting what uses it"
+      },
+      {
+        "id": "D48",
+        "topic": "dependency net.minidev:json-smart",
+        "question": "Which crate replaces net.minidev:json-smart (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/net.minidev-json-smart.md before porting what uses it"
+      },
+      {
+        "id": "D49",
+        "topic": "dependency ognl:ognl",
+        "question": "Which crate replaces ognl:ognl (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/ognl-ognl.md before porting what uses it"
+      },
+      {
+        "id": "D50",
+        "topic": "dependency oracle:sdoapi",
+        "question": "Which crate replaces oracle:sdoapi (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/oracle-sdoapi.md before porting what uses it"
+      },
+      {
+        "id": "D51",
+        "topic": "dependency org.anarres.lzo:lzo-core",
+        "question": "Which crate replaces org.anarres.lzo:lzo-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.anarres.lzo-lzo-core.md before porting what uses it"
+      },
+      {
+        "id": "D52",
+        "topic": "dependency org.apache.arrow:flight-sql-jdbc-core",
+        "question": "Which crate replaces org.apache.arrow:flight-sql-jdbc-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.arrow-flight-sql-jdbc-core.md before porting what uses it"
+      },
+      {
+        "id": "D53",
+        "topic": "dependency org.apache.avro:avro",
+        "question": "Which crate replaces org.apache.avro:avro (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.avro-avro.md before porting what uses it"
+      },
+      {
+        "id": "D54",
+        "topic": "dependency org.apache.curator:curator-framework",
+        "question": "Which crate replaces org.apache.curator:curator-framework (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.curator-curator-framework.md before porting what uses it"
+      },
+      {
+        "id": "D55",
+        "topic": "dependency org.apache.hadoop:hadoop-aws",
+        "question": "Which crate replaces org.apache.hadoop:hadoop-aws (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hadoop-hadoop-aws.md before porting what uses it"
+      },
+      {
+        "id": "D56",
+        "topic": "dependency org.apache.hadoop:hadoop-common",
+        "question": "Which crate replaces org.apache.hadoop:hadoop-common (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hadoop-hadoop-common.md before porting what uses it"
+      },
+      {
+        "id": "D57",
+        "topic": "dependency org.apache.hadoop:hadoop-hdfs-client",
+        "question": "Which crate replaces org.apache.hadoop:hadoop-hdfs-client (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hadoop-hadoop-hdfs-client.md before porting what uses it"
+      },
+      {
+        "id": "D58",
+        "topic": "dependency org.apache.hadoop:hadoop-mapreduce-client-core",
+        "question": "Which crate replaces org.apache.hadoop:hadoop-mapreduce-client-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hadoop-hadoop-mapreduce-client-core.md before porting what uses it"
+      },
+      {
+        "id": "D59",
+        "topic": "dependency org.apache.hbase:hbase-client",
+        "question": "Which crate replaces org.apache.hbase:hbase-client (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hbase-hbase-client.md before porting what uses it"
+      },
+      {
+        "id": "D60",
+        "topic": "dependency org.apache.hbase:hbase-common",
+        "question": "Which crate replaces org.apache.hbase:hbase-common (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hbase-hbase-common.md before porting what uses it"
+      },
+      {
+        "id": "D61",
+        "topic": "dependency org.apache.hive.shims:hive-shims-common",
+        "question": "Which crate replaces org.apache.hive.shims:hive-shims-common (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive.shims-hive-shims-common.md before porting what uses it"
+      },
+      {
+        "id": "D62",
+        "topic": "dependency org.apache.hive:hive-common",
+        "question": "Which crate replaces org.apache.hive:hive-common (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive-hive-common.md before porting what uses it"
+      },
+      {
+        "id": "D63",
+        "topic": "dependency org.apache.hive:hive-jdbc",
+        "question": "Which crate replaces org.apache.hive:hive-jdbc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive-hive-jdbc.md before porting what uses it"
+      },
+      {
+        "id": "D64",
+        "topic": "dependency org.apache.hive:hive-serde",
+        "question": "Which crate replaces org.apache.hive:hive-serde (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive-hive-serde.md before porting what uses it"
+      },
+      {
+        "id": "D65",
+        "topic": "dependency org.apache.hive:hive-service",
+        "question": "Which crate replaces org.apache.hive:hive-service (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive-hive-service.md before porting what uses it"
+      },
+      {
+        "id": "D66",
+        "topic": "dependency org.apache.hive:hive-service-rpc",
+        "question": "Which crate replaces org.apache.hive:hive-service-rpc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive-hive-service-rpc.md before porting what uses it"
+      },
+      {
+        "id": "D67",
+        "topic": "dependency org.apache.hive:hive-standalone-metastore",
+        "question": "Which crate replaces org.apache.hive:hive-standalone-metastore (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive-hive-standalone-metastore.md before porting what uses it"
+      },
+      {
+        "id": "D68",
+        "topic": "dependency org.apache.hive:hive-storage-api",
+        "question": "Which crate replaces org.apache.hive:hive-storage-api (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.hive-hive-storage-api.md before porting what uses it"
+      },
+      {
+        "id": "D69",
+        "topic": "dependency org.apache.iceberg:iceberg-api",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-api (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-api.md before porting what uses it"
+      },
+      {
+        "id": "D70",
+        "topic": "dependency org.apache.iceberg:iceberg-arrow",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-arrow (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-arrow.md before porting what uses it"
+      },
+      {
+        "id": "D71",
+        "topic": "dependency org.apache.iceberg:iceberg-aws",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-aws (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-aws.md before porting what uses it"
+      },
+      {
+        "id": "D72",
+        "topic": "dependency org.apache.iceberg:iceberg-common",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-common (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-common.md before porting what uses it"
+      },
+      {
+        "id": "D73",
+        "topic": "dependency org.apache.iceberg:iceberg-core",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-core.md before porting what uses it"
+      },
+      {
+        "id": "D74",
+        "topic": "dependency org.apache.iceberg:iceberg-data",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-data (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-data.md before porting what uses it"
+      },
+      {
+        "id": "D75",
+        "topic": "dependency org.apache.iceberg:iceberg-hive-metastore",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-hive-metastore (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-hive-metastore.md before porting what uses it"
+      },
+      {
+        "id": "D76",
+        "topic": "dependency org.apache.iceberg:iceberg-orc",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-orc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-orc.md before porting what uses it"
+      },
+      {
+        "id": "D77",
+        "topic": "dependency org.apache.iceberg:iceberg-parquet",
+        "question": "Which crate replaces org.apache.iceberg:iceberg-parquet (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iceberg-iceberg-parquet.md before porting what uses it"
+      },
+      {
+        "id": "D78",
+        "topic": "dependency org.apache.iotdb:iotdb-jdbc",
+        "question": "Which crate replaces org.apache.iotdb:iotdb-jdbc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iotdb-iotdb-jdbc.md before porting what uses it"
+      },
+      {
+        "id": "D79",
+        "topic": "dependency org.apache.iotdb:iotdb-session",
+        "question": "Which crate replaces org.apache.iotdb:iotdb-session (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.iotdb-iotdb-session.md before porting what uses it"
+      },
+      {
+        "id": "D80",
+        "topic": "dependency org.apache.kudu:kudu-client",
+        "question": "Which crate replaces org.apache.kudu:kudu-client (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.kudu-kudu-client.md before porting what uses it"
+      },
+      {
+        "id": "D81",
+        "topic": "dependency org.apache.orc:orc-core",
+        "question": "Which crate replaces org.apache.orc:orc-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.orc-orc-core.md before porting what uses it"
+      },
+      {
+        "id": "D82",
+        "topic": "dependency org.apache.paimon:paimon-core",
+        "question": "Which crate replaces org.apache.paimon:paimon-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.paimon-paimon-core.md before porting what uses it"
+      },
+      {
+        "id": "D83",
+        "topic": "dependency org.apache.paimon:paimon-format",
+        "question": "Which crate replaces org.apache.paimon:paimon-format (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.paimon-paimon-format.md before porting what uses it"
+      },
+      {
+        "id": "D84",
+        "topic": "dependency org.apache.parquet:parquet-avro",
+        "question": "Which crate replaces org.apache.parquet:parquet-avro (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.parquet-parquet-avro.md before porting what uses it"
+      },
+      {
+        "id": "D85",
+        "topic": "dependency org.apache.parquet:parquet-hadoop-bundle",
+        "question": "Which crate replaces org.apache.parquet:parquet-hadoop-bundle (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.parquet-parquet-hadoop-bundle.md before porting what uses it"
+      },
+      {
+        "id": "D86",
+        "topic": "dependency org.apache.phoenix:phoenix-queryserver-client",
+        "question": "Which crate replaces org.apache.phoenix:phoenix-queryserver-client (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.phoenix-phoenix-queryserver-client.md before porting what uses it"
+      },
+      {
+        "id": "D87",
+        "topic": "dependency org.apache.poi:poi",
+        "question": "Which crate replaces org.apache.poi:poi (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.poi-poi.md before porting what uses it"
+      },
+      {
+        "id": "D88",
+        "topic": "dependency org.apache.poi:poi-ooxml",
+        "question": "Which crate replaces org.apache.poi:poi-ooxml (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.poi-poi-ooxml.md before porting what uses it"
+      },
+      {
+        "id": "D89",
+        "topic": "dependency org.apache.thrift:libthrift",
+        "question": "Which crate replaces org.apache.thrift:libthrift (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.thrift-libthrift.md before porting what uses it"
+      },
+      {
+        "id": "D90",
+        "topic": "dependency org.apache.zookeeper:zookeeper",
+        "question": "Which crate replaces org.apache.zookeeper:zookeeper (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.apache.zookeeper-zookeeper.md before porting what uses it"
+      },
+      {
+        "id": "D91",
+        "topic": "dependency org.codehaus.groovy:groovy",
+        "question": "Which crate replaces org.codehaus.groovy:groovy (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.codehaus.groovy-groovy.md before porting what uses it"
+      },
+      {
+        "id": "D92",
+        "topic": "dependency org.codehaus.janino:janino",
+        "question": "Which crate replaces org.codehaus.janino:janino (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.codehaus.janino-janino.md before porting what uses it"
+      },
+      {
+        "id": "D93",
+        "topic": "dependency org.duckdb:duckdb_jdbc",
+        "question": "Which crate replaces org.duckdb:duckdb_jdbc (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.duckdb-duckdb_jdbc.md before porting what uses it"
+      },
+      {
+        "id": "D94",
+        "topic": "dependency org.fusesource.jansi:jansi",
+        "question": "Which crate replaces org.fusesource.jansi:jansi (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.fusesource.jansi-jansi.md before porting what uses it"
+      },
+      {
+        "id": "D95",
+        "topic": "dependency org.locationtech.jts:jts-core",
+        "question": "Which crate replaces org.locationtech.jts:jts-core (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.locationtech.jts-jts-core.md before porting what uses it"
+      },
+      {
+        "id": "D96",
+        "topic": "dependency org.mongodb:mongo-java-driver",
+        "question": "Which crate replaces org.mongodb:mongo-java-driver (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.mongodb-mongo-java-driver.md before porting what uses it"
+      },
+      {
+        "id": "D97",
+        "topic": "dependency org.tukaani:xz",
+        "question": "Which crate replaces org.tukaani:xz (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/org.tukaani-xz.md before porting what uses it"
+      },
+      {
+        "id": "D98",
+        "topic": "dependency software.amazon.awssdk:s3",
+        "question": "Which crate replaces software.amazon.awssdk:s3 (declared, no unit imports it)?",
+        "recommendation": "Research it against primary sources into rust/research/software.amazon.awssdk-s3.md before porting what uses it"
+      },
+      {
+        "id": "D99",
+        "topic": "dependency org.apache.commons:commons-compress",
+        "question": "org.apache.commons:commons-compress maps to std, itertools only in part (used by 11 units). Use it?",
+        "recommendation": "Use std, itertools, and record cases for the behavior it does not cover"
+      },
+      {
+        "id": "D100",
+        "topic": "dependency com.google.guava:guava",
+        "question": "com.google.guava:guava maps to std, itertools, indexmap only in part (declared, no unit imports it; Guava spans many crates). Use it?",
+        "recommendation": "Use std, itertools, indexmap, and record cases for the behavior it does not cover"
+      },
+      {
+        "id": "D101",
+        "topic": "dependency org.apache.kafka:kafka-clients",
+        "question": "org.apache.kafka:kafka-clients maps to rdkafka only in part (declared, no unit imports it; librdkafka bindings; the client API differs). Use it?",
+        "recommendation": "Use rdkafka, and record cases for the behavior it does not cover"
+      },
+      {
+        "id": "D102",
+        "topic": "tangled units",
+        "question": "core/src/main/java/com/wgzhao/addax/core/, core/src/main/java/com/wgzhao/addax/core/config/, core/src/main/java/com/wgzhao/addax/core/container/util/, core/src/main/java/com/wgzhao/addax/core/element/, core/src/main/java/com/wgzhao/addax/core/exception/, core/src/main/java/com/wgzhao/addax/core/job/, core/src/main/java/com/wgzhao/addax/core/job/scheduler/, core/src/main/java/com/wgzhao/addax/core/plugin/, core/src/main/java/com/wgzhao/addax/core/spi/, core/src/main/java/com/wgzhao/addax/core/statistics/, core/src/main/java/com/wgzhao/addax/core/statistics/communication/, core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/, core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/job/, core/src/main/java/com/wgzhao/addax/core/statistics/container/communicator/taskgroup/, core/src/main/java/com/wgzhao/addax/core/statistics/plugin/, core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/, core/src/main/java/com/wgzhao/addax/core/statistics/plugin/task/util/, core/src/main/java/com/wgzhao/addax/core/taskgroup/, core/src/main/java/com/wgzhao/addax/core/taskgroup/runner/, core/src/main/java/com/wgzhao/addax/core/transport/channel/, core/src/main/java/com/wgzhao/addax/core/transport/channel/memory/, core/src/main/java/com/wgzhao/addax/core/transport/exchanger/, core/src/main/java/com/wgzhao/addax/core/transport/record/, core/src/main/java/com/wgzhao/addax/core/transport/transformer/, core/src/main/java/com/wgzhao/addax/core/util/, core/src/main/java/com/wgzhao/addax/core/util/container/ import each other (9935 lines). Port them as one piece?",
+        "recommendation": "Yes: one piece in wave 1, no glue between its parts"
+      }
+    ]
+  },
+  "scope": {
+    "mode": "options",
+    "planned_files": 132,
+    "left_out": [
+      {
+        "reason": "not-included",
+        "what": "",
+        "files": 240,
+        "units": 90,
+        "samples": [
+          "lib/addax-rdbms/src/main/java/com/wgzhao/addax/rdbms/reader/",
+          "lib/addax-rdbms/src/main/java/com/wgzhao/addax/rdbms/reader/util/",
+          "lib/addax-rdbms/src/main/java/com/wgzhao/addax/rdbms/util/",
+          "lib/addax-rdbms/src/main/java/com/wgzhao/addax/rdbms/writer/",
+          "lib/addax-rdbms/src/main/java/com/wgzhao/addax/rdbms/writer/util/"
+        ]
+      }
+    ]
+  },
+  "next": [
+    {
+      "about": "core/src/main/java/com/wgzhao/addax/core/",
+      "why": "Defer this unit until the checks below are resolved. Runtime wave 1. The import cycle includes `core/src/main/java/com/wgzhao/addax/core/config/`, `core/src/main/java/com/wgzhao/addax/core/container/util/`, `core/src/main/java/com/wgzhao/addax/core/element/`, `core/src/main/java/com/wgzhao/addax/core/exception/` and 21 more. Check `core/src/main/java/com/wgzhao/addax/core/base/`, `core/src/main/java/com/wgzhao/addax/core/constant/`, `core/src/main/java/com/wgzhao/addax/core/meta/` first.",
+      "undecided": [
+        "`bind` is defined twice. Rename one export. If they are in separate files, you can bridge a file alone.",
+        "Trace one entry through the cycle and test that boundary before splitting it.",
+        "Check for shared state on this path. Compare repeated calls and a fresh run.",
+        "Check for time or randomness on this path. Pin those inputs before recording.",
+        "Check concurrent access and verify ordering under repeated runs.",
+        "No Rust crate is known for `com.alibaba`, `com.wgzhao`, `groovy.lang`, `org.codehaus`: find one, or port them first.",
+        "116 of 124 exports cannot cross the bridge as declared: `bridge` keeps them in the original and says why."
+      ],
+      "look_at": [
+        "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+        "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:238",
+        "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:77",
+        "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+      ],
+      "plan": {
+        "action": "defer",
+        "runtime_wave": 1,
+        "runtime_dependencies": [
+          "core/src/main/java/com/wgzhao/addax/core/base/",
+          "core/src/main/java/com/wgzhao/addax/core/constant/",
+          "core/src/main/java/com/wgzhao/addax/core/meta/"
+        ],
+        "checks": [
+          {
+            "kind": "name-collision",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+            "also_at": "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+            "detail": "`bind` is defined twice."
+          },
+          {
+            "kind": "unknown-package",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          },
+          {
+            "kind": "cycle",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          },
+          {
+            "kind": "state",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:238"
+          },
+          {
+            "kind": "clock-or-random",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:77"
+          },
+          {
+            "kind": "concurrency",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+          },
+          {
+            "kind": "caution",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          }
+        ]
+      }
+    },
+    {
+      "about": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/",
+      "why": "Defer this unit until the checks below are resolved. Runtime wave 2. Check `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/compress/` first.",
+      "undecided": [
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. `bind` is defined twice. Rename one export. If they are in separate files, you can bridge a file alone.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Verify the external package boundary before choosing a Rust replacement.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Trace one entry through the cycle and test that boundary before splitting it.",
+        "Check for shared state on this path. Compare repeated calls and a fresh run.",
+        "Check for time or randomness on this path. Pin those inputs before recording.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Check concurrent access and verify ordering under repeated runs.",
+        "4 of 5 exports cannot cross the bridge as declared: `bridge` keeps them in the original and says why."
+      ],
+      "look_at": [
+        "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:264",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:392",
+        "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+      ],
+      "plan": {
+        "action": "defer",
+        "runtime_wave": 2,
+        "runtime_dependencies": [
+          "core/src/main/java/com/wgzhao/addax/core/",
+          "core/src/main/java/com/wgzhao/addax/core/compress/"
+        ],
+        "checks": [
+          {
+            "kind": "name-collision",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+            "also_at": "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+            "detail": "`bind` is defined twice."
+          },
+          {
+            "kind": "unknown-package",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          },
+          {
+            "kind": "cycle",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          },
+          {
+            "kind": "state",
+            "unit": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/",
+            "at": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:264"
+          },
+          {
+            "kind": "clock-or-random",
+            "unit": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/",
+            "at": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/FileHelper.java:392"
+          },
+          {
+            "kind": "concurrency",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+          },
+          {
+            "kind": "caution",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          }
+        ]
+      }
+    },
+    {
+      "about": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/",
+      "why": "Defer this unit until the checks below are resolved. Runtime wave 3. Check `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `core/src/main/java/com/wgzhao/addax/core/compress/`, `lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/` first.",
+      "undecided": [
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. `bind` is defined twice. Rename one export. If they are in separate files, you can bridge a file alone.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Trace one entry through the cycle and test that boundary before splitting it.",
+        "Check for shared state on this path. Compare repeated calls and a fresh run.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Check for time or randomness on this path. Pin those inputs before recording.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Check concurrent access and verify ordering under repeated runs.",
+        "No Rust crate is known for `com.wgzhao`: find one, or port it first.",
+        "4 of 5 exports cannot cross the bridge as declared: `bridge` keeps them in the original and says why."
+      ],
+      "look_at": [
+        "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+        "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:600",
+        "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:77",
+        "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+      ],
+      "plan": {
+        "action": "defer",
+        "runtime_wave": 3,
+        "runtime_dependencies": [
+          "core/src/main/java/com/wgzhao/addax/core/",
+          "core/src/main/java/com/wgzhao/addax/core/base/",
+          "core/src/main/java/com/wgzhao/addax/core/compress/",
+          "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/util/"
+        ],
+        "checks": [
+          {
+            "kind": "name-collision",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+            "also_at": "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+            "detail": "`bind` is defined twice."
+          },
+          {
+            "kind": "unknown-package",
+            "unit": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/"
+          },
+          {
+            "kind": "cycle",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          },
+          {
+            "kind": "state",
+            "unit": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/",
+            "at": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/StorageWriterUtil.java:600"
+          },
+          {
+            "kind": "clock-or-random",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/container/util/JobAssignUtil.java:77"
+          },
+          {
+            "kind": "concurrency",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+          },
+          {
+            "kind": "caution",
+            "unit": "lib/addax-storage/src/main/java/com/wgzhao/addax/storage/writer/"
+          }
+        ]
+      }
+    },
+    {
+      "about": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/",
+      "why": "Defer this unit until the checks below are resolved. Runtime wave 2. Check `core/src/main/java/com/wgzhao/addax/core/`, `core/src/main/java/com/wgzhao/addax/core/base/`, `plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/` first.",
+      "undecided": [
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. `bind` is defined twice. Rename one export. If they are in separate files, you can bridge a file alone.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Trace one entry through the cycle and test that boundary before splitting it.",
+        "Check for shared state on this path. Compare repeated calls and a fresh run.",
+        "Check for time or randomness on this path. Pin those inputs before recording.",
+        "Runtime dependency `core/src/main/java/com/wgzhao/addax/core/`. Check concurrent access and verify ordering under repeated runs.",
+        "No Rust crate is known for `com.wgzhao`: find one, or port it first.",
+        "2 of 3 exports cannot cross the bridge as declared: `bridge` keeps them in the original and says why."
+      ],
+      "look_at": [
+        "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+        "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:324",
+        "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:411",
+        "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+      ],
+      "plan": {
+        "action": "defer",
+        "runtime_wave": 2,
+        "runtime_dependencies": [
+          "core/src/main/java/com/wgzhao/addax/core/",
+          "core/src/main/java/com/wgzhao/addax/core/base/",
+          "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/util/"
+        ],
+        "checks": [
+          {
+            "kind": "name-collision",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/element/ColumnCast.java:51",
+            "also_at": "core/src/main/java/com/wgzhao/addax/core/util/container/LoadUtil.java:58",
+            "detail": "`bind` is defined twice."
+          },
+          {
+            "kind": "unknown-package",
+            "unit": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/"
+          },
+          {
+            "kind": "cycle",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/"
+          },
+          {
+            "kind": "state",
+            "unit": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/",
+            "at": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:324"
+          },
+          {
+            "kind": "clock-or-random",
+            "unit": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/",
+            "at": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/ColumnSpec.java:411"
+          },
+          {
+            "kind": "concurrency",
+            "unit": "core/src/main/java/com/wgzhao/addax/core/",
+            "at": "core/src/main/java/com/wgzhao/addax/core/job/JobContainer.java:61"
+          },
+          {
+            "kind": "caution",
+            "unit": "plugin/reader/streamreader/src/main/java/com/wgzhao/addax/plugin/reader/streamreader/"
+          }
+        ]
+      }
+    }
+  ]
+}

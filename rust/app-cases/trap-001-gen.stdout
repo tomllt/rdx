@@ -1,0 +1,6 @@
+Error: Reader plugin héllo wörld does not exist or has not been installed yet
+Available reader plugins:
+  httpreader
+  jsonfilereader
+  streamreader
+  txtfilereader

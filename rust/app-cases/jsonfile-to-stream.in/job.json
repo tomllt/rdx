@@ -1,0 +1,27 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "byte": -1, "channel": 1 },
+      "errorLimit": { "record": 0 }
+    },
+    "content": {
+      "reader": {
+        "name": "jsonfilereader",
+        "parameter": {
+          "path": ["./data/*.json"],
+          "singleLine": true,
+          "column": [
+            { "index": "$.id", "type": "long" },
+            { "index": "$.name", "type": "string" },
+            { "index": "$.score.math", "type": "double" },
+            { "type": "string", "value": "const" }
+          ]
+        }
+      },
+      "writer": {
+        "name": "streamwriter",
+        "parameter": { "print": true, "encoding": "UTF-8" }
+      }
+    }
+  }
+}

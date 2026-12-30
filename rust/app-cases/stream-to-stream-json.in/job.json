@@ -1,0 +1,28 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "byte": -1, "channel": 1 },
+      "errorLimit": { "record": 0 }
+    },
+    "content": {
+      "reader": {
+        "name": "streamreader",
+        "parameter": {
+          "column": [
+            { "value": "hello 你好 🚀", "type": "string" },
+            { "value": -42, "type": "long" },
+            { "value": 3.125, "type": "double" },
+            { "value": true, "type": "bool" },
+            { "value": "1989-06-04 00:00:00", "type": "date" },
+            { "value": "addax", "type": "bytes" }
+          ],
+          "sliceRecordCount": 5
+        }
+      },
+      "writer": {
+        "name": "streamwriter",
+        "parameter": { "print": true, "encoding": "UTF-8" }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+job:
+  setting:
+    speed:
+      byte: -1
+      channel: 1
+    errorLimit:
+      record: 0
+  content:
+    reader:
+      name: streamreader
+      parameter:
+        column:
+          - value: yaml-row
+            type: string
+          - value: 123
+            type: long
+          - value: false
+            type: bool
+        sliceRecordCount: 3
+    writer:
+      name: streamwriter
+      parameter:
+        print: true
+        encoding: UTF-8

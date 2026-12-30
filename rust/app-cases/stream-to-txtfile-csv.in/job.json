@@ -1,0 +1,31 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "byte": -1, "channel": 1 },
+      "errorLimit": { "record": 0 }
+    },
+    "content": {
+      "reader": {
+        "name": "streamreader",
+        "parameter": {
+          "column": [
+            { "value": "row-val", "type": "string" },
+            { "value": 42, "type": "long" },
+            { "value": true, "type": "bool" }
+          ],
+          "sliceRecordCount": 3
+        }
+      },
+      "writer": {
+        "name": "txtfilewriter",
+        "parameter": {
+          "path": "./out",
+          "fileName": "wave0",
+          "writeMode": "truncate",
+          "encoding": "UTF-8",
+          "fieldDelimiter": ","
+        }
+      }
+    }
+  }
+}

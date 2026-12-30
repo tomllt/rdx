@@ -1,0 +1,5 @@
+bin.name = "run-original-addax"
+args = ["-p", "-DrowCount=3 -Dtag=wave0", "missing-input.txt"]
+status.code = 2
+fs.sandbox = true
+fs.base = "trap-006-p.in"

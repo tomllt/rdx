@@ -1,0 +1,74 @@
+[..] [        main] INFO  Engine               - 
+  ___      _     _            
+ / _ \    | |   | |           
+/ /_\ \ __| | __| | __ ___  __
+|  _  |/ _` |/ _` |/ _` \ \/ /
+| | | | (_| | (_| | (_| |>  < 
+\_| |_/\__,_|\__,_|\__,_/_/\_\
+:: Addax version ::    (v6.5.2-SNAPSHOT)
+[..] [        main] INFO  Engine               - 
+{
+	"setting":{
+		"speed":{
+			"byte":-1,
+			"channel":1
+		},
+		"errorLimit":{
+			"record":0
+		}
+	},
+	"content":{
+		"reader":{
+			"name":"streamreader",
+			"parameter":{
+				"column":[
+					{
+						"value":"wave0",
+						"type":"string"
+					},
+					{
+						"value":7,
+						"type":"long"
+					}
+				],
+				"sliceRecordCount":3
+			}
+		},
+		"writer":{
+			"name":"streamwriter",
+			"parameter":{
+				"print":true,
+				"encoding":"UTF-8"
+			}
+		}
+	}
+}
+
+[..] [        main] INFO  JobContainer         - The jobContainer begins to process the job.
+[..] [        main] INFO  JobContainer         - The jobContainer begins to validate the plugins ...
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [streamreader] perform prepare work .
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] perform prepare work .
+[..] [       job-0] INFO  JobContainer         - Job set Channel-Number to 1 channel(s).
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [streamreader] is divided into [1] task(s).
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] is divided into [1] task(s).
+[..] [       job-0] INFO  JobContainer         - The Scheduler launches [1] taskGroup(s).
+[..] [ taskGroup-0] INFO  TaskGroupContainer   - The taskGroupId=[0] started [1] channels for [1] tasks.
+[..] [ taskGroup-0] INFO  Channel              - The Channel set byte_speed_limit to -1, No bps activated.
+[..] [ taskGroup-0] INFO  Channel              - The Channel set record_speed_limit to -1, No tps activated.
+wave0	7
+wave0	7
+wave0	7
+[..] [       job-0] INFO  StandAloneScheduler  - The scheduler has completed all tasks.
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] perform post work.
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [streamreader] perform post work.
+[..] [       job-0] INFO  StandAloneJobContainerCommunicator - Total 3 records, 18 bytes | [..] | Error 0 records, 0 bytes |  All Task [..] |  All Task [..] | Percentage 100.00%
+[..] [       job-0] INFO  JobContainer         - 
+[..]
+[..]
+[..]
+Total   bytes             :                  18
+[..]
+[..]
+Number of rec             :                   3
+Failed record             :                   0
+
