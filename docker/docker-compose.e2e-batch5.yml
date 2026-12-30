@@ -1,0 +1,38 @@
+services:
+  rdx-e2e-databend:
+    image: docker.1ms.run/datafuselabs/databend:latest
+    container_name: rdx-e2e-databend
+    environment:
+      QUERY_DEFAULT_USER: rdx
+      QUERY_DEFAULT_PASSWORD: rdxpass
+      QUERY_STORAGE_TYPE: fs
+    ports:
+      - "127.0.0.1:28000:8000"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8000/v1/health >/dev/null || curl -sf -u rdx:rdxpass -H 'Content-Type: application/json' -d '{\"sql\":\"SELECT 1\"}' http://127.0.0.1:8000/v1/query >/dev/null"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  rdx-e2e-iotdb:
+    image: docker.1ms.run/apache/iotdb:1.3.3-standalone
+    container_name: rdx-e2e-iotdb
+    environment:
+      cn_internal_address: "127.0.0.1"
+      dn_internal_address: "127.0.0.1"
+      cn_seed_config_node: "127.0.0.1:10710"
+      dn_seed_config_node: "127.0.0.1:10710"
+      dn_rpc_address: "0.0.0.0"
+    command:
+      - bash
+      - -c
+      - "printf '\nenable_rest_service=true\nrest_service_port=18080\n' >> /iotdb/conf/iotdb-system.properties && exec entrypoint.sh all"
+    ports:
+      - "127.0.0.1:28081:18080"
+    mem_limit: 1024m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:18080/ping >/dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 40

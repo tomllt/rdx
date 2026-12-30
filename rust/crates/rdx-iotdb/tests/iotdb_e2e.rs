@@ -152,11 +152,14 @@ fn tree_mode_write_tablet_and_split_read() {
     let body: Value = serde_json::from_str(&reqs[0].2).expect("json");
     assert_eq!(body["device"], "root.factory.d1");
     assert_eq!(body["timestamps"], json!([1_700_000_000_000i64]));
+    assert_eq!(body["data_types"], json!(["DOUBLE", "BOOLEAN"]));
+    assert_eq!(body["is_aligned"], json!(false));
     assert_eq!(body["values"], json!([[22.5], [true]]));
 
     // Tree read with time-window split (2 slices: [0, 1000) and [1000, 2000))
     let q_body = json!({
         "expressions": ["root.factory.d1.temp"],
+        "column_names": null,
         "timestamps": [100],
         "values": [[36.5]]
     })

@@ -9,7 +9,7 @@ use rdx_config::Configuration;
 use rdx_core_types::{AddaxException, ErrorCode};
 use reqwest::blocking::Client;
 use reqwest::header::{AUTHORIZATION, CONTENT_TYPE, HeaderMap, HeaderValue};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Value, json};
 use url::Url;
 
@@ -169,20 +169,33 @@ pub fn resolve_endpoint(config: &Configuration) -> Result<String, AddaxException
     ))
 }
 
+fn deserialize_null_default<'de, D, T>(deserializer: D) -> Result<T, D::Error>
+where
+    T: Default + Deserialize<'de>,
+    D: Deserializer<'de>,
+{
+    Ok(Option::<T>::deserialize(deserializer)?.unwrap_or_default())
+}
+
 /// Decoded IoTDB REST v2 query result.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct IotdbQueryResult {
     /// Column expressions (tree mode) or names.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "deserialize_null_default")]
     pub expressions: Vec<String>,
     /// Column names (table mode).
-    #[serde(rename = "columnNames", default)]
+    #[serde(
+        rename = "column_names",
+        alias = "columnNames",
+        default,
+        deserialize_with = "deserialize_null_default"
+    )]
     pub column_names: Vec<String>,
     /// Optional timestamps array (tree mode).
-    #[serde(default)]
+    #[serde(default, deserialize_with = "deserialize_null_default")]
     pub timestamps: Vec<i64>,
     /// Columnar values (`values[col_idx][row_idx]`).
-    #[serde(default)]
+    #[serde(default, deserialize_with = "deserialize_null_default")]
     pub values: Vec<Vec<Value>>,
     /// Optional IoTDB status code.
     #[serde(default)]
@@ -202,12 +215,12 @@ pub struct IotdbTabletPayload {
     /// Measurement names.
     pub measurements: Vec<String>,
     /// TSDataType names (`BOOLEAN`, `INT32`, `INT64`, `FLOAT`, `DOUBLE`, `TEXT`, `STRING`, `TIMESTAMP`).
-    #[serde(rename = "dataTypes")]
+    #[serde(rename = "data_types")]
     pub data_types: Vec<String>,
     /// Columnar values (`values[col_idx][row_idx]`).
     pub values: Vec<Vec<Value>>,
     /// Whether the tablet targets an aligned timeseries.
-    #[serde(rename = "isAligned")]
+    #[serde(rename = "is_aligned")]
     pub is_aligned: bool,
 }
 

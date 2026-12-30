@@ -14,7 +14,7 @@
   - **32 个 crate** 全部通过 `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`（**263/263** 通过，其中 CLI/Server 端到端测试 **22/22**）。
   - `rust-anything app replay` 基线回放：**77/77** 通过。
   - `rust-anything obligations --check`：**0** 阻塞项（已按 `ADR-010` 完成声明）。
-  - **本地低资源 Docker 真实 E2E**：**14/14** 通过（Batch 1：`./docker/run-live-e2e.sh` 覆盖 Redis / Postgres / Nginx / Kafka；Batch 2：`./docker/run-live-e2e-batch2.sh` 覆盖 MariaDB / MongoDB / InfluxDB 2.7 / RustFS S3；Batch 3：`./docker/run-live-e2e-batch3.sh` 覆盖 FTP / ClickHouse / Elasticsearch；Batch 4：`./docker/run-live-e2e-batch4.sh` 覆盖 TDengine / Cassandra 4.1 / Iceberg REST Catalog）。
+  - **本地低资源 Docker 真实 E2E**：**17/17** 通过（Batch 1：Redis / Postgres / Nginx / Kafka；Batch 2：MariaDB / MongoDB / InfluxDB 2.7 / RustFS S3；Batch 3：FTP / ClickHouse / Elasticsearch；Batch 4：TDengine / Cassandra 4.1 / Iceberg REST；Batch 5：Databend / IoTDB 1.3.3 / DuckDB v2.0.1）。
 
 ---
 
@@ -188,7 +188,7 @@ for d in rust/crates/* rust/app; do
   (cd "$d" && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --quiet) || exit 1
 done
 
-# 仅跑主 CLI 的端到端测试套件（Wave 3–10 共 22 个测试，14 个 Docker 真实测试默认 ignored）
+# 仅跑主 CLI 的端到端测试套件（Wave 3–10 共 22 个测试，17 个 Docker 真实测试默认 ignored）
 cd rust/app && cargo test
 
 # 一键启动低资源本地 Docker 栈并运行真实外部服务 E2E 测试（自动清理容器与卷）
@@ -196,6 +196,7 @@ cd rust/app && cargo test
 ./docker/run-live-e2e-batch2.sh   # Batch 2：MariaDB / MongoDB / InfluxDB 2.7 / RustFS S3（4/4）
 ./docker/run-live-e2e-batch3.sh   # Batch 3：FTP / ClickHouse / Elasticsearch（3/3）
 ./docker/run-live-e2e-batch4.sh   # Batch 4：TDengine / Cassandra 4.1 / Iceberg REST（3/3）
+./docker/run-live-e2e-batch5.sh   # Batch 5：Databend / IoTDB 1.3.3 / DuckDB v2.0.1（3/3）
 
 # rust-anything 回放与 obligation 检查（需安装 rust-anything CLI）
 rust-anything app replay . --build rust/app/target/release/run-original-addax
@@ -209,7 +210,7 @@ rust-anything obligations . --check
 为保持透明，以下是当前各插件已验证的测试级别与明确不支持项：
 
 - **真实文件 / 内嵌库 E2E 已验证**：SQLite（含经由 `rdbms*` 分发）、Excel（`.xlsx`）、DBF（`.dbf`）、MS Access Jet 4（`.mdb` 二进制容器 + CRC-32）、HDFS 本地（`PARQUET`/`ORC`/`SEQ`/`TEXT`/`CSV+gzip`）、Delta Lake、Iceberg v2、Paimon、`txtfile*`、`jsonfile*`、`stream*` 及 `rdx server` 子进程 HTTP API。
-- **本地真实 Docker 容器 E2E 已验证（共 14/14 通过）**：
+- **本地真实 Docker 容器 E2E 已验证（共 17/17 通过）**：
   - Batch 1（`./docker/run-live-e2e.sh`，总内存上限 `< 700 MB`）：
     - `redis:7.4-alpine`（`rediswriter` / `redisreader` 读写往返与错误密码 fail-closed）
     - `postgres:16.8-alpine`（`postgresqlwriter` / `postgresqlreader`、`preSql` 建表、多类型、`ON CONFLICT` upsert、`WHERE`、`greenplumwriter`、`rdbmswriter` / `rdbmsreader` JDBC 分发）
@@ -228,7 +229,11 @@ rust-anything obligations . --check
     - `tdengine/tdengine:latest`（`tdenginewriter` `preSql` 建库建表 + 批量 `INSERT`、`tdenginereader` `WHERE` 与错误密码 fail-closed）
     - `cassandra:4.1`（纯 Rust CQL v4：`cassandrawriter` `UNLOGGED BATCH` + `TTL`、`cassandrareader` `fetchSize: 2` 真实 `PAGING_STATE` 多页游标 + `ALLOW FILTERING` 与缺失 keyspace fail-closed）
     - `tabulario/iceberg-rest:1.6.0`（`icebergwriter`/`icebergreader` 经由真实 REST Catalog + 共享目录 Parquet 读写往返与缺失表 HTTP 404 fail-closed）
-- **Mock `TcpListener` 协议服务端 E2E 已验证（尚未连接真实外部集群测试）**：Doris/StarRocks Stream Load、Databend HTTP SQL、BigQuery REST v2、SQL Server TDS 7.4、Sybase TDS 5.0、Oracle TNS、SAP HANA、IoTDB REST v2、DuckDB HTTP SQL、WebHDFS（含 307 重定向）、HiveServer2 HTTP/TCP、HBase Stargate REST、Phoenix Avatica HTTP、Kudu `hrpc`。
+  - Batch 5（`./docker/run-live-e2e-batch5.sh`，总内存上限 `1536 MB` + DuckDB `--rm 128 MB`）：
+    - `datafuselabs/databend:latest`（`databendwriter` `preSql` + `batchSize: 2`、`databendreader` `WHERE` 与错误密码 fail-closed；实测修复了 Databend `/v1/query` 返回 `BOOLEAN` 字符串 `"1"`/`"0"` 的解码问题）
+    - `apache/iotdb:1.3.3-standalone`（`iotdbwriter` 树模型 `/rest/v2/insertTablet`、`iotdbreader` `/rest/v2/query` 与错误密码 fail-closed；实测修复了 `data_types`/`is_aligned` snake_case 字段与显式 `"column_names": null` 反序列化问题）
+    - `duckdb/duckdb:latest` v2.0.1（`duckdbwriter`/`duckdbreader`、`rdbmswriter`/`rdbmsreader` `jdbc:duckdb:` 分发与缺失表 fail-closed）
+- **Mock `TcpListener` 协议服务端 E2E 已验证（尚未连接真实外部集群测试）**：Doris/StarRocks Stream Load、BigQuery REST v2、SQL Server TDS 7.4、Sybase TDS 5.0、Oracle TNS、SAP HANA、WebHDFS（含 307 重定向）、HiveServer2 HTTP/TCP、HBase Stargate REST、Phoenix Avatica HTTP、Kudu `hrpc`。
 - **CLI 桥接 / 不可达测试**：DuckDB 本地文件模式依赖 `duckdbBin` 或 `PATH` 中的 `duckdb` 可执行文件（已用脚本验证，缺失时返回 `ErrorCode::PluginInitError`）；`mongodbreader`、`sqlserverreader`、`kudureader` 已含 CLI 不可达 fail-closed 测试。
 - **明确拒绝并返回错误（Fail-Closed）**：`protocol: "sftp"`、S3 `orc`/`parquet`、`dx_groovy`、`lzo`/`lzop` 编解码、`haveKerberos: true`（GSSAPI）及不支持的 `rdbms*` JDBC scheme。
 

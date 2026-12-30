@@ -947,7 +947,11 @@ fn json_cell_to_column(cell: Value, type_hint: &str) -> Result<Column, AddaxExce
             {
                 return Ok(Column::from_double_str(Some(s)));
             } else if hint_lower.contains("bool") {
-                return Column::from_bool_str(Some(&s)).map_err(element_err_to_addax);
+                return match s.trim() {
+                    "1" => Ok(Column::from_bool(Some(true))),
+                    "0" => Ok(Column::from_bool(Some(false))),
+                    other => Column::from_bool_str(Some(other)).map_err(element_err_to_addax),
+                };
             }
             Ok(Column::from_string(Some(s)))
         }

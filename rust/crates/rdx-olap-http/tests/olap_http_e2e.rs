@@ -499,8 +499,8 @@ fn databend_writer_and_reader_multipage_roundtrip_and_fail_closed() -> TestResul
                             {"name": "active", "type": "Boolean"}
                         ],
                         "data": [
-                            ["1", "O'Reilly", "true"],
-                            ["2", null, "false"]
+                            ["1", "O'Reilly", "1"],
+                            ["2", null, "0"]
                         ],
                         "next_uri": "/v1/query/q1/page/2",
                         "state": "Running"
