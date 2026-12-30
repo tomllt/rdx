@@ -492,8 +492,6 @@ fn execute_http_sql(
     let mut req = client.post(url).body(body);
     if !username.is_empty() {
         req = req.header("X-ClickHouse-User", username);
-        let pass_opt = (!password.is_empty()).then_some(password);
-        req = req.basic_auth(username, pass_opt);
     }
     if !password.is_empty() {
         req = req.header("X-ClickHouse-Key", password);

@@ -97,6 +97,7 @@ struct RecordedRequest {
     target: String,
     user_header: Option<String>,
     key_header: Option<String>,
+    auth_header: Option<String>,
     body: String,
 }
 
@@ -116,6 +117,7 @@ fn read_http_request(stream: &mut std::net::TcpStream) -> Option<RecordedRequest
     let mut content_length: usize = 0;
     let mut user_header = None;
     let mut key_header = None;
+    let mut auth_header = None;
 
     loop {
         let mut line = String::new();
@@ -134,6 +136,8 @@ fn read_http_request(stream: &mut std::net::TcpStream) -> Option<RecordedRequest
             user_header = Some(value.to_string());
         } else if key.eq_ignore_ascii_case("x-clickhouse-key") {
             key_header = Some(value.to_string());
+        } else if key.eq_ignore_ascii_case("authorization") {
+            auth_header = Some(value.to_string());
         }
     }
 
@@ -147,6 +151,7 @@ fn read_http_request(stream: &mut std::net::TcpStream) -> Option<RecordedRequest
         target,
         user_header,
         key_header,
+        auth_header,
         body,
     })
 }
@@ -437,6 +442,8 @@ fn test_clickhouse_http_roundtrip_e2e() {
         assert_eq!(req.target, "/?database=analytics");
         assert_eq!(req.user_header.as_deref(), Some("ch_user"));
         assert_eq!(req.key_header.as_deref(), Some("ch_secret"));
+        // ClickHouse 24.8 rejects simultaneous X-ClickHouse-* and Authorization headers (code 516).
+        assert!(req.auth_header.is_none());
     }
 
     // Verify exact DefaultRecord round-trip
