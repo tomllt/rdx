@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "rdx-runtime"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust port of Addax execution engine, channel, exchanger, communication, error limit, scheduler, task group, job container, and plugin SPI."
+license = "Apache-2.0"
+
+[dependencies]
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-config = { path = "../rdx-config" }
+rdx-element = { path = "../rdx-element" }
+chrono = "0.4"
+crossbeam-channel = "0.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"

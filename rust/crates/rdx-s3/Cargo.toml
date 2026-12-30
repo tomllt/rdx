@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "rdx-s3"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust Addax s3reader and s3writer plugins with AWS SigV4 signing"
+license = "Apache-2.0"
+
+[dependencies]
+chrono = "0.4"
+hmac = "0.12"
+rdx-compress-gen = { path = "../rdx-compress-gen" }
+rdx-config = { path = "../rdx-config" }
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-element = { path = "../rdx-element" }
+rdx-storage = { path = "../rdx-storage" }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+url = "2"

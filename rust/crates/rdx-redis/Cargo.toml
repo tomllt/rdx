@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "rdx-redis"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+chrono = "0.4"
+rdx-config = { path = "../rdx-config" }
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-element = { path = "../rdx-element" }
+rdx-storage = { path = "../rdx-storage" }
+serde_json = { version = "1", features = ["preserve_order"] }

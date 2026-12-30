@@ -1,0 +1,24 @@
+{
+  "job": {
+    "setting": {
+      "speed": { "byte": -1, "channel": 1 },
+      "errorLimit": { "record": 0 }
+    },
+    "content": {
+      "reader": {
+        "name": "streamreader",
+        "parameter": {
+          "column": [
+            { "value": "${tag}", "type": "string" },
+            { "value": 7, "type": "long" }
+          ],
+          "sliceRecordCount": ${rowCount}
+        }
+      },
+      "writer": {
+        "name": "streamwriter",
+        "parameter": { "print": true, "encoding": "UTF-8" }
+      }
+    }
+  }
+}

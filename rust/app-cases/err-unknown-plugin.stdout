@@ -1,0 +1,9 @@
+[..] [        main] INFO  Engine               - 
+  ___      _     _            
+ / _ \    | |   | |           
+/ /_\ \ __| | __| | __ ___  __
+|  _  |/ _` |/ _` |/ _` \ \/ /
+| | | | (_| | (_| | (_| |>  < 
+\_| |_/\__,_|\__,_|\__,_/_/\_\
+:: Addax version ::    (v6.5.2-SNAPSHOT)
+[..] [        main] ERROR Engine               - AddaxException: The plugin 'nonexistentreader' has not installed yet

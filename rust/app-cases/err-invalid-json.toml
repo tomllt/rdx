@@ -1,0 +1,5 @@
+bin.name = "run-original-addax"
+args = ["bad.json"]
+status.code = 2
+fs.sandbox = true
+fs.base = "err-invalid-json.in"

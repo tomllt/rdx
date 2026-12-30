@@ -1,0 +1,5 @@
+bin.name = "run-original-addax"
+args = ["job.json"]
+status.code = 0
+fs.sandbox = true
+fs.base = "jsonfile-to-stream.in"

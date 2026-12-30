@@ -1,0 +1,13 @@
+lang = "java"
+entry = ["reference/Addax/core/src/main/java/com/wgzhao/addax/core/Engine.java"]
+include = [
+  "reference/Addax/core/src/main/java/**",
+  "reference/Addax/lib/addax-gen/src/main/java/**",
+  "reference/Addax/lib/addax-storage/src/main/java/**",
+  "reference/Addax/plugin/reader/streamreader/src/main/java/**",
+  "reference/Addax/plugin/writer/streamwriter/src/main/java/**",
+  "reference/Addax/plugin/reader/txtfilereader/src/main/java/**",
+  "reference/Addax/plugin/writer/txtfilewriter/src/main/java/**",
+  "reference/Addax/plugin/reader/jsonfilereader/src/main/java/**",
+  "reference/Addax/plugin/reader/httpreader/src/main/java/**",
+]

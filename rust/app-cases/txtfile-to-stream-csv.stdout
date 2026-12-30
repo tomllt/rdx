@@ -1,0 +1,89 @@
+[..] [        main] INFO  Engine               - 
+  ___      _     _            
+ / _ \    | |   | |           
+/ /_\ \ __| | __| | __ ___  __
+|  _  |/ _` |/ _` |/ _` \ \/ /
+| | | | (_| | (_| | (_| |>  < 
+\_| |_/\__,_|\__,_|\__,_/_/\_\
+:: Addax version ::    (v6.5.2-SNAPSHOT)
+[..] [        main] INFO  Engine               - 
+{
+	"setting":{
+		"speed":{
+			"byte":-1,
+			"channel":1
+		},
+		"errorLimit":{
+			"record":0
+		}
+	},
+	"content":{
+		"reader":{
+			"name":"txtfilereader",
+			"parameter":{
+				"path":[
+					"./data"
+				],
+				"encoding":"UTF-8",
+				"fieldDelimiter":",",
+				"column":[
+					{
+						"index":0,
+						"type":"long"
+					},
+					{
+						"index":1,
+						"type":"boolean"
+					},
+					{
+						"index":2,
+						"type":"double"
+					},
+					{
+						"index":3,
+						"type":"string"
+					}
+				]
+			}
+		},
+		"writer":{
+			"name":"streamwriter",
+			"parameter":{
+				"print":true,
+				"encoding":"UTF-8"
+			}
+		}
+	}
+}
+
+[..] [        main] INFO  JobContainer         - The jobContainer begins to process the job.
+[..] [        main] INFO  JobContainer         - The jobContainer begins to validate the plugins ...
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [txtfilereader] perform prepare work .
+[..] [       job-0] INFO  FileHelper           - Total source files to process: 1
+[..] [       job-0] INFO  TxtFileReader$Job    - The number of files to read is: [1]
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] perform prepare work .
+[..] [       job-0] INFO  JobContainer         - Job set Channel-Number to 1 channel(s).
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [txtfilereader] is divided into [1] task(s).
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] is divided into [1] task(s).
+[..] [       job-0] INFO  JobContainer         - The Scheduler launches [1] taskGroup(s).
+[..] [ taskGroup-0] INFO  TaskGroupContainer   - The taskGroupId=[0] started [1] channels for [1] tasks.
+[..] [ taskGroup-0] INFO  Channel              - The Channel set byte_speed_limit to -1, No bps activated.
+[..] [ taskGroup-0] INFO  Channel              - The Channel set record_speed_limit to -1, No tps activated.
+[..] [  reader-0-0] INFO  TxtFileReader$Task   - Reading file [CWD]/./data/input.csv
+1	true	2.5	hello, world
+2	false	-3.75	你好
+3	true	0.0	
+[..] [       job-0] INFO  StandAloneScheduler  - The scheduler has completed all tasks.
+[..] [       job-0] INFO  JobContainer         - The Writer.Job [streamwriter] perform post work.
+[..] [       job-0] INFO  JobContainer         - The Reader.Job [txtfilereader] perform post work.
+[..] [       job-0] INFO  StandAloneJobContainerCommunicator - Total 3 records, 31 bytes | [..] | Error 0 records, 0 bytes |  All Task [..] |  All Task [..] | Percentage 100.00%
+[..] [       job-0] INFO  JobContainer         - 
+[..]
+[..]
+[..]
+Total   bytes             :                  31
+[..]
+[..]
+Number of rec             :                   3
+Failed record             :                   0
+

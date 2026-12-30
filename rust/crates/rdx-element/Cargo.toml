@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "rdx-element"
+version = "0.1.0"
+edition = "2024"
+description = "Pure-Rust port of Addax core element columns, 7x9 conversion matrix, records, and built-in transformers"
+license = "Apache-2.0"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+encoding_rs = "0.8"
+num-bigint = "0.4"
+num-traits = "0.2"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"

@@ -1,0 +1,5 @@
+bin.name = "run-original-addax"
+args = ["missing-input.txt"]
+status.code = 2
+fs.sandbox = true
+fs.base = "trap-012-missing-input-txt.in"

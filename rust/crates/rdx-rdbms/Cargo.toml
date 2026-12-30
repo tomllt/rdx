@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "rdx-rdbms"
+version = "0.1.0"
+edition = "2024"
+description = "RDBMS utilities, SQL builders, and SQLite reader/writer plugins ported from Addax."
+license = "Apache-2.0"
+
+[dependencies]
+chrono = "0.4"
+rdx-config = { path = "../rdx-config" }
+rdx-core-types = { path = "../rdx-core-types" }
+rdx-element = { path = "../rdx-element" }
+rusqlite = { version = "0.32", features = ["bundled", "chrono", "column_decltype"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"

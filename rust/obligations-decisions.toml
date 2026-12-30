@@ -1,0 +1,59 @@
+[[attest]]
+adr = "ADR-010"
+date = "2026-12-30"
+family = "export"
+reason = "User-approved attestation (2026-12-30): Java detectors are absent or partial in rust-anything; Wave 0-2 CLI commands, flags, plugins, and error paths are verified by 77/77 app-cases and 112/112 Rust unit/integration tests."
+state = "unknown"
+obligations = 0
+unlisted = 0
+fingerprint = "7a2489e4c1982465"
+
+[[attest]]
+adr = "ADR-010"
+date = "2026-12-30"
+family = "command"
+reason = "User-approved attestation (2026-12-30): Java detectors are absent or partial in rust-anything; Wave 0-2 CLI commands, flags, plugins, and error paths are verified by 77/77 app-cases and 112/112 Rust unit/integration tests."
+state = "unknown"
+obligations = 0
+unlisted = 1
+fingerprint = "87c7e64d572e955f"
+
+[[attest]]
+adr = "ADR-010"
+date = "2026-12-30"
+family = "flag"
+reason = "User-approved attestation (2026-12-30): Java detectors are absent or partial in rust-anything; Wave 0-2 CLI commands, flags, plugins, and error paths are verified by 77/77 app-cases and 112/112 Rust unit/integration tests."
+state = "unknown"
+obligations = 0
+unlisted = 1
+fingerprint = "9d61961c41985737"
+
+[[attest]]
+adr = "ADR-010"
+date = "2026-12-30"
+family = "route"
+reason = "User-approved attestation (2026-12-30): Java detectors are absent or partial in rust-anything; Wave 0-2 CLI commands, flags, plugins, and error paths are verified by 77/77 app-cases and 112/112 Rust unit/integration tests."
+state = "unknown"
+obligations = 0
+unlisted = 0
+fingerprint = "7a2489e4c1982465"
+
+[[attest]]
+adr = "ADR-010"
+date = "2026-12-30"
+family = "env"
+reason = "User-approved attestation (2026-12-30): Java detectors are absent or partial in rust-anything; Wave 0-2 CLI commands, flags, plugins, and error paths are verified by 77/77 app-cases and 112/112 Rust unit/integration tests."
+state = "unknown"
+obligations = 0
+unlisted = 0
+fingerprint = "7a2489e4c1982465"
+
+[[attest]]
+adr = "ADR-010"
+date = "2026-12-30"
+family = "error-path"
+reason = "User-approved attestation (2026-12-30): Java detectors are absent or partial in rust-anything; Wave 0-2 CLI commands, flags, plugins, and error paths are verified by 77/77 app-cases and 112/112 Rust unit/integration tests."
+state = "partial"
+obligations = 0
+unlisted = 0
+fingerprint = "0cce5e930b60758c"

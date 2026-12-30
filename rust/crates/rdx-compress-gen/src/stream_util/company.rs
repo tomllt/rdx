@@ -1,0 +1,148 @@
+//! Synthetic Chinese company name generator ported from `CompanyUtil.java`.
+
+use rand::Rng;
+
+const COMPANY_PREFIXES: &[&str] = &[
+    "超艺",
+    "和泰",
+    "九方",
+    "鑫博腾飞",
+    "戴硕电子",
+    "济南亿次元",
+    "海创",
+    "创联世纪",
+    "凌云",
+    "泰麒麟",
+    "彩虹",
+    "兰金电子",
+    "晖来计算机",
+    "天益",
+    "恒聪百汇",
+    "菊风",
+    "惠派国际",
+    "创汇",
+    "思优",
+    "时空盒数字",
+    "易动力",
+    "飞海科技",
+    "华泰通安",
+    "盟新",
+    "商软冠联",
+    "图龙信息",
+    "易动力",
+    "华远软件",
+    "创亿",
+    "时刻",
+    "开发区世创",
+    "明腾",
+    "良诺",
+    "天开",
+    "毕博诚",
+    "快讯",
+    "凌颖信息",
+    "黄石金承",
+    "恩悌",
+    "雨林木风",
+    "双敏电子",
+    "维旺明",
+    "网新恒天",
+    "数字100",
+    "飞利信",
+    "立信电子",
+    "联通时科",
+    "中建创业",
+    "新格林耐特",
+    "新宇龙信息",
+    "浙大万朋",
+    "MBP软件",
+    "昂歌信息",
+    "万迅",
+    "方正",
+    "联软",
+    "七喜",
+    "南康",
+    "银嘉",
+    "巨奥",
+    "佳禾",
+    "国讯",
+    "信诚致远",
+    "浦华众城",
+    "迪摩",
+    "太极",
+    "群英",
+    "合联电子",
+    "同兴万点",
+    "襄樊地球村",
+    "精芯",
+    "艾提科信",
+    "昊嘉",
+    "鸿睿思博",
+    "四通",
+    "富罳",
+    "商软冠联",
+    "诺依曼软件",
+    "东方峻景",
+    "华成育卓",
+    "趋势",
+    "维涛",
+    "通际名联",
+];
+
+const COMPANY_TYPES: &[&str] = &[
+    "科技",
+    "网络",
+    "信息技术",
+    "传媒",
+    "科技",
+    "教育",
+    "软件",
+    "信息",
+    "通信",
+    "电子",
+    "生物",
+    "环保",
+    "新能源",
+    "机械",
+    "建筑",
+    "房地产",
+    "金融",
+    "贸易",
+    "物流",
+    "服务",
+    "文化",
+    "旅游",
+    "餐饮",
+    "娱乐",
+    "体育",
+    "健康",
+    "美容",
+    "家居",
+    "办公",
+];
+
+const COMPANY_SUFFIXES: &[&str] = &[
+    "有限公司",
+    "股份有限公司",
+    "集团有限公司",
+    "责任有限公司",
+    "中外合作有限公司",
+    "普通合伙企业",
+    "有限合伙企业",
+    "集团",
+];
+
+/// Generates a synthetic Chinese company name using `rng`.
+#[must_use]
+pub fn next_company<R: Rng + ?Sized>(rng: &mut R) -> String {
+    let prefix = COMPANY_PREFIXES[rng.gen_range(0..COMPANY_PREFIXES.len())];
+    let ty = COMPANY_TYPES[rng.gen_range(0..COMPANY_TYPES.len())];
+    let suffix = COMPANY_SUFFIXES[rng.gen_range(0..COMPANY_SUFFIXES.len())];
+    format!("{prefix}{ty}{suffix}")
+}
+
+/// Generates a synthetic Chinese company name using `rand::thread_rng()`.
+#[must_use]
+pub fn next_company_default() -> String {
+    let mut rng = rand::thread_rng();
+    next_company(&mut rng)
+}
