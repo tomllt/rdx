@@ -255,6 +255,7 @@ impl KafkaWriterTask {
 
         let mut client =
             KafkaClient::connect(&self.settings.bootstrap_servers, CLIENT_ID, timeout)?;
+        ensure_topic_metadata(&mut client, &self.settings.topic, self.settings.partition);
         let mut batch: Vec<ProduceMessage> = Vec::with_capacity(self.settings.batch_size);
         let mut total_written: usize = 0;
 
@@ -546,6 +547,33 @@ fn escape_csv_field(field: &str, delimiter: &str) -> String {
         format!("\"{escaped}\"")
     } else {
         field.to_owned()
+    }
+}
+
+fn ensure_topic_metadata(client: &mut KafkaClient, topic: &str, partition: i32) {
+    for attempt in 0..15 {
+        match client.metadata(&[topic]) {
+            Ok(meta) => {
+                let ready = meta.topics.iter().any(|t| {
+                    t.name == topic
+                        && t.error_code == 0
+                        && t.partitions.iter().any(|p| {
+                            p.partition_id == partition && p.error_code == 0 && p.leader >= 0
+                        })
+                });
+                if ready || attempt == 14 {
+                    return;
+                }
+            }
+            Err(err) => {
+                let msg = err.message();
+                let retryable = msg.contains("error_code=3") || msg.contains("error_code=5");
+                if !retryable || attempt == 14 {
+                    return;
+                }
+            }
+        }
+        std::thread::sleep(Duration::from_millis(200));
     }
 }
 

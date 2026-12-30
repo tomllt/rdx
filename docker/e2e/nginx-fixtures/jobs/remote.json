@@ -1,0 +1,21 @@
+{
+  "job": {
+    "setting": { "speed": { "channel": 1 } },
+    "content": {
+      "reader": {
+        "name": "streamreader",
+        "parameter": {
+          "column": [
+            { "value": "from-nginx", "type": "string" },
+            { "value": 42, "type": "long" }
+          ],
+          "sliceRecordCount": 2
+        }
+      },
+      "writer": {
+        "name": "streamwriter",
+        "parameter": { "print": true }
+      }
+    }
+  }
+}

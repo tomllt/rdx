@@ -1,0 +1,6 @@
+{
+  "data": [
+    { "id": 1, "name": "alpha", "score": 9.5 },
+    { "id": 2, "name": "beta", "score": 8.25 }
+  ]
+}

@@ -14,6 +14,7 @@
   - **32 个 crate** 全部通过 `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`（**263/263** 通过，其中 CLI/Server 端到端测试 **22/22**）。
   - `rust-anything app replay` 基线回放：**77/77** 通过。
   - `rust-anything obligations --check`：**0** 阻塞项（已按 `ADR-010` 完成声明）。
+  - **本地低资源 Docker 真实 E2E**：**4/4** 通过（`redis:7.4-alpine`、`postgres:16.8-alpine`、`nginx:1.27-alpine`、`apache/kafka-native:3.9.0`，一键脚本 `./docker/run-live-e2e.sh`）。
 
 ---
 
@@ -187,8 +188,11 @@ for d in rust/crates/* rust/app; do
   (cd "$d" && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --quiet) || exit 1
 done
 
-# 仅跑主 CLI 的端到端测试套件（Wave 3–10 共 22 个测试）
+# 仅跑主 CLI 的端到端测试套件（Wave 3–10 共 22 个测试，4 个 Docker 真实测试默认 ignored）
 cd rust/app && cargo test
+
+# 一键启动低资源本地 Docker 栈并运行真实外部服务 E2E 测试（自动清理容器与卷）
+./docker/run-live-e2e.sh
 
 # rust-anything 回放与 obligation 检查（需安装 rust-anything CLI）
 rust-anything app replay . --build rust/app/target/release/run-original-addax
@@ -202,8 +206,13 @@ rust-anything obligations . --check
 为保持透明，以下是当前各插件已验证的测试级别与明确不支持项：
 
 - **真实文件 / 内嵌库 E2E 已验证**：SQLite（含经由 `rdbms*` 分发）、Excel（`.xlsx`）、DBF（`.dbf`）、MS Access Jet 4（`.mdb` 二进制容器 + CRC-32）、HDFS 本地（`PARQUET`/`ORC`/`SEQ`/`TEXT`/`CSV+gzip`）、Delta Lake、Iceberg v2、Paimon、`txtfile*`、`jsonfile*`、`stream*` 及 `rdx server` 子进程 HTTP API。
-- **Mock `TcpListener` 协议服务端 E2E 已验证（尚未连接真实外部集群测试）**：ClickHouse、S3/MinIO、Redis、Elasticsearch、FTP、Doris/StarRocks Stream Load、Databend HTTP SQL、InfluxDB 2.x、TDengine REST SQL、Kafka 二进制协议、MongoDB `OP_MSG`（2013）、Cassandra CQL v4、BigQuery REST v2、SQL Server TDS 7.4、Sybase TDS 5.0、Oracle TNS、SAP HANA、IoTDB REST v2、DuckDB HTTP SQL、WebHDFS（含 307 重定向）、HiveServer2 HTTP/TCP、HBase Stargate REST、Phoenix Avatica HTTP、Kudu `hrpc`、Iceberg REST Catalog 及远程 HTTP 任务拉取。
-- **CLI 桥接 / 不可达测试**：DuckDB 本地文件模式依赖 `duckdbBin` 或 `PATH` 中的 `duckdb` 可执行文件（已用脚本验证，缺失时返回 `ErrorCode::PluginInitError`）；MySQL、PostgreSQL、`dorisreader`、`greenplumwriter` 为 URL/SQL 构建与不可达 fail-closed 校验；`mongodbreader`、`sqlserverreader`、`kudureader` 已含 CLI 不可达 fail-closed 测试。
+- **本地真实 Docker 容器 E2E 已验证（`./docker/run-live-e2e.sh`）**：
+  - `redis:7.4-alpine`（`rediswriter` / `redisreader` 读写往返与错误密码 fail-closed）
+  - `postgres:16.8-alpine`（`postgresqlwriter` / `postgresqlreader`、`preSql` 建表、多类型、`ON CONFLICT` upsert、`WHERE`、`greenplumwriter`、`rdbmswriter` / `rdbmsreader` JDBC 分发）
+  - `nginx:1.27-alpine`（`httpreader` 与原生远程 HTTP 任务配置拉取）
+  - `apache/kafka-native:3.9.0`（`kafkawriter` 自动建 topic 与 `Produce v2` / `kafkareader` `Fetch v1` JSON 往返）
+- **Mock `TcpListener` 协议服务端 E2E 已验证（尚未连接真实外部集群测试）**：ClickHouse、S3/MinIO、Elasticsearch、FTP、Doris/StarRocks Stream Load、Databend HTTP SQL、InfluxDB 2.x、TDengine REST SQL、MongoDB `OP_MSG`（2013）、Cassandra CQL v4、BigQuery REST v2、SQL Server TDS 7.4、Sybase TDS 5.0、Oracle TNS、SAP HANA、IoTDB REST v2、DuckDB HTTP SQL、WebHDFS（含 307 重定向）、HiveServer2 HTTP/TCP、HBase Stargate REST、Phoenix Avatica HTTP、Kudu `hrpc`、Iceberg REST Catalog。
+- **CLI 桥接 / 不可达测试**：DuckDB 本地文件模式依赖 `duckdbBin` 或 `PATH` 中的 `duckdb` 可执行文件（已用脚本验证，缺失时返回 `ErrorCode::PluginInitError`）；MySQL、`dorisreader` 为 URL/SQL 构建与不可达 fail-closed 校验；`mongodbreader`、`sqlserverreader`、`kudureader` 已含 CLI 不可达 fail-closed 测试。
 - **明确拒绝并返回错误（Fail-Closed）**：`protocol: "sftp"`、S3 `orc`/`parquet`、`dx_groovy`、`lzo`/`lzop` 编解码、`haveKerberos: true`（GSSAPI）及不支持的 `rdbms*` JDBC scheme。
 
 ---

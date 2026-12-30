@@ -1,0 +1,69 @@
+services:
+  rdx-e2e-redis:
+    image: redis:7.4-alpine
+    container_name: rdx-e2e-redis
+    command: ["redis-server", "--requirepass", "rdxpass", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:26379:6379"
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "rdxpass", "--no-auth-warning", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  rdx-e2e-postgres:
+    image: postgres:16.8-alpine
+    container_name: rdx-e2e-postgres
+    environment:
+      POSTGRES_USER: rdx
+      POSTGRES_PASSWORD: rdxpass
+      POSTGRES_DB: rdxdb
+    ports:
+      - "127.0.0.1:25432:5432"
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rdx -d rdxdb"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  rdx-e2e-nginx:
+    image: nginx:1.27-alpine
+    container_name: rdx-e2e-nginx
+    volumes:
+      - ./e2e/nginx-fixtures:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:28080:80"
+    mem_limit: 32m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/api/items.json"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  rdx-e2e-kafka:
+    image: apache/kafka-native:3.9.0
+    container_name: rdx-e2e-kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://127.0.0.1:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://127.0.0.1:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@127.0.0.1:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    ports:
+      - "127.0.0.1:29092:9092"
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 9092"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
