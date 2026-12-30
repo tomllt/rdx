@@ -1,0 +1,71 @@
+services:
+  rdx-e2e-mariadb:
+    image: docker.1ms.run/library/mariadb:11.4
+    container_name: rdx-e2e-mariadb
+    command:
+      - "--innodb-buffer-pool-size=32M"
+      - "--performance-schema=OFF"
+      - "--max-connections=32"
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: rdxdb
+      MARIADB_USER: rdx
+      MARIADB_PASSWORD: rdxpass
+    ports:
+      - "127.0.0.1:23306:3306"
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  rdx-e2e-mongo:
+    image: docker.1ms.run/library/mongo:7
+    container_name: rdx-e2e-mongo
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok' | grep -q 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+
+  rdx-e2e-influxdb2:
+    image: docker.1ms.run/library/influxdb:2.7-alpine
+    container_name: rdx-e2e-influxdb2
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: rdxadmin
+      DOCKER_INFLUXDB_INIT_PASSWORD: rdxpassword123
+      DOCKER_INFLUXDB_INIT_ORG: rdxorg
+      DOCKER_INFLUXDB_INIT_BUCKET: rdxbucket
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: rdx-live-e2e-token
+    ports:
+      - "127.0.0.1:28086:8086"
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8086/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
+
+  rdx-e2e-rustfs:
+    image: docker.1ms.run/rustfs/rustfs:latest
+    container_name: rdx-e2e-rustfs
+    environment:
+      RUSTFS_ACCESS_KEY: rdxaccess
+      RUSTFS_SECRET_KEY: rdxsecret123
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_VOLUMES: /data
+    ports:
+      - "127.0.0.1:29000:9000"
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 9000"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
